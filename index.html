@@ -20,17 +20,15 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  background: var(--negro);
-  color: var(--blanco);
-  overflow-x: hidden;
-  line-height: 1.5;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--negro); color: var(--blanco);
+  overflow-x: hidden; line-height: 1.5;
 }
 
-/* ─── ELEMENTOS FIJOS DE FONDO ─── */
+/* ── CURSOR GLOW ── */
 .cursor-glow {
   position: fixed; width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(0,255,136,0.05) 0%, transparent 65%);
+  background: radial-gradient(circle, rgba(0,255,136,0.045) 0%, transparent 65%);
   border-radius: 50%; pointer-events: none; z-index: 0;
   transform: translate(-50%,-50%);
   transition: left 0.2s ease, top 0.2s ease;
@@ -38,505 +36,415 @@ body {
 .bg-grid {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image:
-    linear-gradient(rgba(0,255,136,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,255,136,0.025) 1px, transparent 1px);
+    linear-gradient(rgba(0,255,136,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,136,0.02) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
-/* ─── NAV ─── */
+/* ── NAV ── */
 nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 200;
   display: flex; justify-content: space-between; align-items: center;
-  padding: 0 3rem; height: 68px;
-  background: rgba(5,5,5,0.9);
+  padding: 0 1.5rem; height: 64px;
+  background: rgba(5,5,5,0.92);
   backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
   border-bottom: 1px solid var(--gris-borde);
 }
-.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
-.logo-mark { width: 42px; height: 42px; flex-shrink: 0; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark { width: 38px; height: 38px; flex-shrink: 0; }
 .logo-mark svg { width: 100%; height: 100%; display: block; }
 .logo-texts { display: flex; flex-direction: column; gap: 1px; }
-.logo-name { font-size: 19px; font-weight: 800; color: var(--blanco); letter-spacing: -0.5px; line-height: 1.1; }
+.logo-name { font-size: 17px; font-weight: 800; color: var(--blanco); letter-spacing: -0.5px; line-height: 1.1; }
 .logo-name span { color: var(--verde); }
-.logo-sub { font-size: 9px; color: #444; letter-spacing: 2px; text-transform: uppercase; }
-.nav-links { display: flex; gap: 2rem; }
-.nav-links a { font-size: 13px; color: #666; text-decoration: none; letter-spacing: 0.3px; transition: color 0.2s; white-space: nowrap; }
-.nav-links a:hover { color: var(--verde); }
+.logo-sub { font-size: 8px; color: #3a3a3a; letter-spacing: 2px; text-transform: uppercase; }
+.nav-links { display: none; }
 .nav-cta {
   background: var(--verde); color: var(--negro);
-  border: none; padding: 10px 22px; border-radius: 6px;
+  border: none; padding: 9px 18px; border-radius: 6px;
   font-size: 13px; font-weight: 700; cursor: pointer;
-  letter-spacing: 0.3px; transition: all 0.2s; white-space: nowrap; flex-shrink: 0;
-  font-family: inherit;
+  font-family: inherit; transition: all 0.2s;
 }
 .nav-cta:hover { background: var(--verde-dim); }
-@media(max-width:900px){ .nav-links { display: none; } nav { padding: 0 1.5rem; } }
+@media(min-width:900px){
+  nav { padding: 0 3rem; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { font-size: 13px; color: #555; text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--verde); }
+}
 
-/* ─── HERO ─── */
+/* ── HERO ── */
 .hero {
-  min-height: 100vh;
+  min-height: 100svh;
+  padding: 64px 0 0;
   display: flex; align-items: center;
-  padding: 68px 3rem 0;
   position: relative; z-index: 1; overflow: hidden;
 }
 .hero-inner {
-  max-width: 1100px; margin: 0 auto; width: 100%;
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 5rem; align-items: center;
-  padding: 4rem 0;
+  width: 100%; max-width: 1100px; margin: 0 auto;
+  padding: 3rem 1.5rem 2rem;
+  display: flex; flex-direction: column; gap: 2.5rem;
 }
-@media(max-width:820px){
-  .hero-inner { grid-template-columns: 1fr; gap: 3rem; padding: 3rem 0; }
-  .hero-visual { display: none; }
-  .hero { padding: 68px 1.5rem 0; }
+@media(min-width:820px){
+  .hero-inner {
+    flex-direction: row; align-items: center;
+    gap: 4rem; padding: 4rem 3rem;
+  }
+  .hero-left { flex: 1; }
+  .hero-right { flex: 1; }
 }
+
+/* ── CARRUSEL HERO (texto) ── */
+.hslide { display: none; animation: sIn 0.45s ease; }
+.hslide.active { display: block; }
+@keyframes sIn { from{opacity:0;transform:translateY(10px);} to{opacity:1;transform:translateY(0);} }
+
 .hero-tag {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; gap: 7px;
   background: rgba(0,255,136,0.07); border: 1px solid rgba(0,255,136,0.18);
   color: var(--verde); font-size: 11px; font-weight: 700;
-  padding: 5px 14px; border-radius: 100px; margin-bottom: 1.75rem;
-  letter-spacing: 1.2px; text-transform: uppercase;
+  padding: 5px 13px; border-radius: 100px; margin-bottom: 1.5rem;
+  letter-spacing: 1px; text-transform: uppercase;
 }
-.tag-dot {
-  width: 6px; height: 6px; border-radius: 50%; background: var(--verde);
-  animation: pulse-dot 2s infinite; flex-shrink: 0;
-}
-@keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.3;transform:scale(0.6);} }
+.tag-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--verde); animation: pdot 2s infinite; flex-shrink: 0; }
+@keyframes pdot { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.3;transform:scale(0.5);} }
+
 .hero h1 {
-  font-size: clamp(40px, 5.5vw, 72px); font-weight: 900;
-  line-height: 1.0; letter-spacing: -2.5px; margin-bottom: 1.5rem;
+  font-size: clamp(36px, 9vw, 68px); font-weight: 900;
+  line-height: 1.0; letter-spacing: -2.5px; margin-bottom: 1.25rem;
 }
-.line-outline {
-  display: block;
-  -webkit-text-stroke: 1.5px rgba(255,255,255,0.12);
-  color: transparent;
-}
-.line-green { display: block; color: var(--verde); }
-.line-white { display: block; color: var(--blanco); }
-.hero-desc {
-  font-size: 16px; color: #666; line-height: 1.75;
-  margin-bottom: 2.5rem; max-width: 420px;
-}
-.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.ln-outline { display: block; -webkit-text-stroke: 1.5px rgba(255,255,255,0.12); color: transparent; }
+.ln-green  { display: block; color: var(--verde); }
+.ln-white  { display: block; color: var(--blanco); }
+
+.hero-desc { font-size: 15px; color: #555; line-height: 1.75; margin-bottom: 2rem; max-width: 400px; }
+
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 2rem; }
 .btn-main {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; gap: 7px;
   background: var(--verde); color: var(--negro);
-  border: none; padding: 14px 28px; border-radius: 8px;
+  border: none; padding: 13px 24px; border-radius: 8px;
   font-size: 14px; font-weight: 800; cursor: pointer;
-  transition: all 0.2s; letter-spacing: 0.2px; font-family: inherit;
+  transition: all 0.2s; font-family: inherit;
 }
-.btn-main:hover { background: var(--verde-dim); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(0,255,136,0.25); }
+.btn-main:hover { background: var(--verde-dim); transform: translateY(-1px); }
 .btn-ghost {
-  display: inline-flex; align-items: center; gap: 8px;
+  display: inline-flex; align-items: center; gap: 7px;
   background: transparent; color: var(--blanco);
-  border: 1px solid var(--gris-borde); padding: 14px 24px; border-radius: 8px;
-  font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s;
-  font-family: inherit;
+  border: 1px solid var(--gris-borde); padding: 13px 20px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; font-family: inherit;
 }
-.btn-ghost:hover { border-color: rgba(0,255,136,0.4); color: var(--verde); }
+.btn-ghost:hover { border-color: rgba(0,255,136,0.35); color: var(--verde); }
 
-
-/* ─── HERO CARRUSEL ─── */
-.hero-carousel { position: relative; }
-.hslide { display: none; animation: slideIn 0.5s ease; }
-.hslide.active { display: block; }
-@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-.hslide-dots { display: flex; gap: 8px; margin-top: 2rem; }
-.hdot {
-  width: 28px; height: 4px; border-radius: 2px;
+/* Dots carrusel */
+.slide-dots { display: flex; gap: 7px; }
+.sdot {
+  width: 22px; height: 3px; border-radius: 2px;
   background: var(--gris-borde); border: none; cursor: pointer;
   transition: all 0.3s; padding: 0;
 }
-.hdot.active { background: var(--verde); width: 44px; }
-.hdot:hover { background: rgba(0,255,136,0.4); }
+.sdot.active { background: var(--verde); width: 34px; }
 
-/* ─── HERO VISUAL ─── */
-.hero-visual {
-  position: relative; height: 440px;
+/* ── VISUAL DERECHA ── */
+.hero-right {
+  position: relative;
+  height: 340px;
   display: flex; align-items: center; justify-content: center;
 }
-.card-glow {
-  position: absolute; width: 220px; height: 220px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(0,255,136,0.12) 0%, transparent 70%);
-  top: 50%; left: 50%; transform: translate(-50%, -50%);
-  pointer-events: none;
-}
+@media(min-width:820px){ .hero-right { height: 440px; } }
+
+/* Cada visual se oculta/muestra */
+.hvisual { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+.hvisual.active { opacity: 1; pointer-events: all; }
+
+/* ── VISUAL 0: Tarjeta de crédito ── */
+.vis-card-wrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.vis-glow { position: absolute; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(0,255,136,0.1) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); }
 .credit-card {
-  width: 310px; height: 190px; border-radius: 18px;
+  width: 300px; height: 185px; border-radius: 18px;
   background: linear-gradient(135deg, #141414 0%, #1c1c1c 100%);
-  border: 1px solid rgba(0,255,136,0.25);
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-52%, -50%) perspective(800px) rotateY(-14deg) rotateX(4deg);
-  box-shadow: 0 28px 70px rgba(0,0,0,0.7), 0 0 50px rgba(0,255,136,0.08);
-  padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+  border: 1px solid rgba(0,255,136,0.22);
+  position: relative;
+  box-shadow: 0 28px 70px rgba(0,0,0,0.7), 0 0 50px rgba(0,255,136,0.07);
+  padding: 24px; display: flex; flex-direction: column; justify-content: space-between;
+  transform: perspective(800px) rotateY(-8deg) rotateX(4deg);
   transition: transform 0.4s ease;
 }
-.credit-card:hover {
-  transform: translate(-52%, -50%) perspective(800px) rotateY(-4deg) rotateX(1deg);
-}
+.credit-card:hover { transform: perspective(800px) rotateY(-2deg) rotateX(1deg); }
+.card-line { position: absolute; top: 0; left: 20%; right: 20%; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,255,136,0.35), transparent); }
 .card-logo-row { display: flex; justify-content: space-between; align-items: flex-start; }
-.card-brand { font-size: 14px; font-weight: 900; color: var(--verde); letter-spacing: 1px; line-height: 1.2; font-family: inherit; }
-.card-chip { width: 34px; height: 26px; border-radius: 4px; background: linear-gradient(135deg, #777 0%, #bbb 50%, #777 100%); }
-.card-number { font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 4px; font-family: 'Courier New', monospace; }
+.card-brand { font-size: 13px; font-weight: 900; color: var(--verde); letter-spacing: 1px; line-height: 1.2; }
+.card-chip { width: 32px; height: 24px; border-radius: 4px; background: linear-gradient(135deg, #666 0%, #aaa 50%, #666 100%); }
+.card-number { font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 4px; font-family: monospace; }
 .card-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
-.card-holder-label { font-size: 9px; color: #444; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; font-family: inherit; }
-.card-holder-name { font-size: 12px; color: var(--blanco); font-weight: 600; font-family: inherit; }
-.card-circles svg { display: block; }
-
+.card-holder-lbl { font-size: 8px; color: #333; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 3px; }
+.card-holder-name { font-size: 11px; color: var(--blanco); font-weight: 600; }
 .badge-float {
   position: absolute; background: #141414;
   border: 1px solid var(--gris-borde); border-radius: 10px;
-  padding: 10px 14px; font-size: 11px; color: #777;
-  display: flex; flex-direction: column; gap: 2px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
-  white-space: nowrap;
+  padding: 9px 13px; display: flex; flex-direction: column; gap: 2px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6); white-space: nowrap;
 }
-.badge-float .bval { font-size: 17px; font-weight: 800; color: var(--verde); line-height: 1.1; font-family: inherit; }
-.badge1 { top: 6%; right: 0; }
-.badge2 { bottom: 10%; left: -2%; }
+.bval { font-size: 16px; font-weight: 800; color: var(--verde); line-height: 1.1; }
+.blbl { font-size: 10px; color: #444; }
+.badge1 { top: 8%; right: 2%; }
+.badge2 { bottom: 12%; left: -2%; }
 .badge3 { top: 52%; right: -4%; }
 
-/* ─── TICKER ─── */
+/* ── VISUAL 1: Cheque físico ── */
+.cheque-wrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.cheque-glow { position: absolute; width: 240px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.cheque {
+  width: 300px; height: 160px; border-radius: 10px;
+  background: linear-gradient(135deg, #141414 0%, #181818 100%);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 20px 22px;
+  box-shadow: 0 28px 70px rgba(0,0,0,0.7);
+  transform: perspective(800px) rotateY(-8deg) rotateX(3deg);
+  transition: transform 0.4s ease; position: relative; overflow: hidden;
+}
+.cheque:hover { transform: perspective(800px) rotateY(-2deg) rotateX(1deg); }
+.cheque-lineas { position: absolute; inset: 0; pointer-events: none; }
+.cheque-band { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent); }
+.cheque-row1 { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.cheque-banco { font-size: 9px; color: #333; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.cheque-num { font-size: 9px; color: #2a2a2a; font-family: monospace; letter-spacing: 1px; }
+.cheque-monto-label { font-size: 9px; color: #333; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.cheque-monto { font-size: 28px; font-weight: 900; color: var(--blanco); letter-spacing: -1px; line-height: 1; margin-bottom: 10px; }
+.cheque-monto span { font-size: 14px; color: rgba(255,255,255,0.3); }
+.cheque-linea-firma { display: flex; gap: 12px; }
+.ch-line { flex: 1; height: 1px; background: rgba(255,255,255,0.07); margin-top: 18px; }
+.ch-label { font-size: 8px; color: #222; text-align: center; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+.cheque-badge {
+  position: absolute; background: #141414;
+  border: 1px solid var(--gris-borde); border-radius: 10px;
+  padding: 9px 13px; display: flex; flex-direction: column; gap: 2px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6); white-space: nowrap;
+}
+.cbval { font-size: 16px; font-weight: 800; color: rgba(255,255,255,0.7); line-height: 1.1; }
+.cblbl { font-size: 10px; color: #444; }
+.cbadge1 { top: 6%; right: 0; }
+.cbadge2 { bottom: 10%; left: -2%; }
+
+/* ── VISUAL 2: eCheq ── */
+.echeq-wrap { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.echeq-glow { position: absolute; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(0,255,136,0.08) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.echeq {
+  width: 280px; border-radius: 16px;
+  background: linear-gradient(135deg, #0d1a12 0%, #111 60%);
+  border: 1px solid rgba(0,255,136,0.2);
+  padding: 22px;
+  box-shadow: 0 28px 70px rgba(0,0,0,0.7), 0 0 40px rgba(0,255,136,0.05);
+  transform: perspective(800px) rotateY(-8deg) rotateX(4deg);
+  transition: transform 0.4s ease; position: relative; overflow: hidden;
+}
+.echeq:hover { transform: perspective(800px) rotateY(-2deg) rotateX(1deg); }
+.echeq-topline { position: absolute; top: 0; left: 20%; right: 20%; height: 1px; background: linear-gradient(90deg, transparent, rgba(0,255,136,0.4), transparent); }
+.echeq-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.echeq-brand { font-size: 11px; font-weight: 900; color: var(--verde); letter-spacing: 2px; text-transform: uppercase; }
+.echeq-bcra { font-size: 9px; background: rgba(0,255,136,0.1); border: 1px solid rgba(0,255,136,0.2); color: var(--verde); padding: 3px 8px; border-radius: 100px; font-weight: 700; letter-spacing: 1px; }
+.echeq-qr { width: 60px; height: 60px; border-radius: 8px; border: 1px solid rgba(0,255,136,0.15); background: rgba(0,255,136,0.04); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+.echeq-monto-lbl { font-size: 9px; color: #333; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.echeq-monto { font-size: 26px; font-weight: 900; color: var(--blanco); letter-spacing: -1px; margin-bottom: 14px; }
+.echeq-monto em { font-style: normal; color: var(--verde); }
+.echeq-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.04); }
+.echeq-key { font-size: 10px; color: #333; }
+.echeq-val { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.6); font-family: monospace; }
+.echeq-val-green { color: var(--verde); }
+.echeq-badge {
+  position: absolute; background: #141414;
+  border: 1px solid var(--gris-borde); border-radius: 10px;
+  padding: 9px 13px; display: flex; flex-direction: column; gap: 2px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6); white-space: nowrap;
+}
+.ebval { font-size: 16px; font-weight: 800; color: var(--verde); line-height: 1.1; }
+.eblbl { font-size: 10px; color: #444; }
+.ebadge1 { top: 5%; right: -2%; }
+.ebadge2 { bottom: 8%; left: -4%; }
+.ebadge3 { top: 50%; right: -4%; }
+
+/* ── TICKER ── */
 .ticker-wrap {
   background: var(--gris-card); border-top: 1px solid var(--gris-borde);
   border-bottom: 1px solid var(--gris-borde);
-  overflow: hidden; padding: 13px 0;
-  position: relative; z-index: 1;
+  overflow: hidden; padding: 12px 0; position: relative; z-index: 1;
 }
-.ticker-track {
-  display: flex; white-space: nowrap;
-  animation: ticker 28s linear infinite;
-}
+.ticker-track { display: flex; white-space: nowrap; animation: ticker 28s linear infinite; }
 @keyframes ticker { from{transform:translateX(0);} to{transform:translateX(-50%);} }
-.ticker-item {
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 0 2.5rem; font-size: 12px; color: #444; font-weight: 600;
-  letter-spacing: 0.5px;
-}
+.ticker-item { display: inline-flex; align-items: center; gap: 10px; padding: 0 2.5rem; font-size: 11px; color: #333; font-weight: 600; letter-spacing: 0.5px; }
 .ticker-item span { color: var(--verde); }
 
-/* ─── STATS ─── */
-.stats-section { padding: 5rem 3rem; position: relative; z-index: 1; }
+/* ── STATS ── */
+.stats-section { padding: 4rem 1.5rem; position: relative; z-index: 1; }
 .stats-inner { max-width: 1100px; margin: 0 auto; }
-.stats-eyebrow { font-size: 11px; color: var(--verde); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 2rem; }
-.stats-grid {
-  display: grid; grid-template-columns: repeat(3,1fr);
-  gap: 1px; background: var(--gris-borde);
-  border: 1px solid var(--gris-borde); border-radius: 16px; overflow: hidden;
-}
-.stat-block { background: var(--gris-card); padding: 2.5rem 2rem; transition: background 0.2s; }
+.stats-eyebrow { font-size: 11px; color: var(--verde); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 1.5rem; }
+.stats-grid { display: grid; grid-template-columns: 1fr; gap: 1px; background: var(--gris-borde); border: 1px solid var(--gris-borde); border-radius: 16px; overflow: hidden; }
+@media(min-width:600px){ .stats-grid { grid-template-columns: repeat(3,1fr); } }
+.stat-block { background: var(--gris-card); padding: 2rem 1.75rem; transition: background 0.2s; }
 .stat-block:hover { background: #161616; }
-.stat-num {
-  font-size: clamp(36px, 4.5vw, 58px); font-weight: 900;
-  letter-spacing: -2px; color: var(--blanco); line-height: 1; margin-bottom: 0.5rem;
-}
+.stat-num { font-size: clamp(32px, 7vw, 52px); font-weight: 900; letter-spacing: -2px; color: var(--blanco); line-height: 1; margin-bottom: 0.5rem; }
 .stat-num em { color: var(--verde); font-style: normal; }
-.stat-desc { font-size: 13px; color: #444; line-height: 1.5; }
-@media(max-width:640px){ .stats-grid{grid-template-columns:1fr;} .stats-section{padding:3rem 1.5rem;} }
+.stat-desc { font-size: 13px; color: #333; line-height: 1.5; }
+@media(max-width:600px){ .stats-section{padding:3rem 1.5rem;} }
 
-/* ─── SECCIONES GENÉRICAS ─── */
+/* ── SECCIONES GENERICAS ── */
 .section-eyebrow { font-size: 11px; color: var(--verde); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.75rem; }
-.section-h2 { font-size: clamp(28px, 3.5vw, 48px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; color: var(--blanco); }
+.section-h2 { font-size: clamp(26px, 6vw, 46px); font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; color: var(--blanco); }
 .section-h2 span { color: var(--verde); }
-.section-lead { font-size: 15px; color: #555; line-height: 1.75; max-width: 480px; margin-top: 1rem; }
+.section-lead { font-size: 14px; color: #444; line-height: 1.75; max-width: 480px; margin-top: 0.75rem; }
 
-/* ─── CÓMO FUNCIONA ─── */
-.how-section { padding: 5rem 3rem; position: relative; z-index: 1; }
+/* ── CÓMO FUNCIONA ── */
+.how-section { padding: 4rem 1.5rem; position: relative; z-index: 1; }
 .how-inner { max-width: 1100px; margin: 0 auto; }
-.how-header { margin-bottom: 3.5rem; }
-.steps-timeline { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
-@media(max-width:720px){ .steps-timeline{grid-template-columns:1fr;} .how-section{padding:3rem 1.5rem;} }
+.how-header { margin-bottom: 2.5rem; }
+.steps-timeline { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media(min-width:640px){ .steps-timeline { grid-template-columns: repeat(3,1fr); } }
 .step-item {
   background: var(--gris-card); border: 1px solid var(--gris-borde);
-  border-radius: 16px; padding: 2rem 1.75rem;
-  position: relative; overflow: hidden;
-  transition: border-color 0.3s, transform 0.3s;
+  border-radius: 14px; padding: 1.75rem 1.5rem;
+  position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s;
 }
-.step-item:hover { border-color: rgba(0,255,136,0.25); transform: translateY(-3px); }
-.step-item::before {
-  content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(135deg, rgba(0,255,136,0.03) 0%, transparent 55%);
-}
-.step-num {
-  font-size: 72px; font-weight: 900;
-  color: rgba(0,255,136,0.05);
-  position: absolute; top: -8px; right: 14px;
-  line-height: 1; pointer-events: none; user-select: none;
-  font-family: inherit;
-}
-.step-icon-wrap {
-  width: 48px; height: 48px; border-radius: 10px;
-  background: rgba(0,255,136,0.07); border: 1px solid rgba(0,255,136,0.12);
-  display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;
-  flex-shrink: 0;
-}
-.step-h { font-size: 16px; font-weight: 700; margin-bottom: 0.6rem; color: var(--blanco); }
-.step-p { font-size: 13px; color: #555; line-height: 1.65; }
+.step-item:hover { border-color: rgba(0,255,136,0.22); transform: translateY(-3px); }
+.step-item::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(135deg, rgba(0,255,136,0.025) 0%, transparent 55%); }
+.step-num { font-size: 60px; font-weight: 900; color: rgba(0,255,136,0.04); position: absolute; top: -6px; right: 12px; line-height: 1; pointer-events: none; user-select: none; }
+.step-icon-wrap { width: 44px; height: 44px; border-radius: 10px; background: rgba(0,255,136,0.07); border: 1px solid rgba(0,255,136,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; flex-shrink: 0; }
+.step-h { font-size: 15px; font-weight: 700; margin-bottom: 0.5rem; color: var(--blanco); }
+.step-p { font-size: 13px; color: #444; line-height: 1.6; }
 
-/* ─── PLANES ─── */
-.planes-section {
-  padding: 5rem 3rem; z-index: 1; position: relative;
-  background: var(--gris-oscuro);
-  border-top: 1px solid var(--gris-borde);
-  border-bottom: 1px solid var(--gris-borde);
-}
+/* ── CHEQUES ── */
+.cheques-section { padding: 4rem 1.5rem; z-index: 1; position: relative; background: var(--gris-oscuro); border-top: 1px solid var(--gris-borde); border-bottom: 1px solid var(--gris-borde); }
+.cheques-inner { max-width: 1100px; margin: 0 auto; }
+.cheques-header { margin-bottom: 2.5rem; }
+.cheques-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media(min-width:640px){ .cheques-grid { grid-template-columns: 1fr 1fr; } }
+.cheque-card { background: var(--gris-card); border: 1px solid var(--gris-borde); border-radius: 18px; padding: 1.75rem; position: relative; overflow: hidden; transition: all 0.3s; }
+.cheque-card:hover { transform: translateY(-3px); border-color: rgba(0,255,136,0.18); }
+.cheque-card.featured { border-color: rgba(0,255,136,0.4); background: linear-gradient(160deg, rgba(0,255,136,0.04) 0%, var(--gris-card) 45%); }
+.cheque-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,255,136,0.025) 0%, transparent 55%); pointer-events: none; }
+.cheque-card-icon { width: 48px; height: 48px; border-radius: 11px; background: rgba(0,255,136,0.07); border: 1px solid rgba(0,255,136,0.12); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+.cheque-card-tag { font-size: 10px; color: var(--verde); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.6rem; }
+.cheque-card-h { font-size: 20px; font-weight: 800; color: var(--blanco); margin-bottom: 0.75rem; line-height: 1.2; }
+.cheque-card-p { font-size: 13px; color: #444; line-height: 1.65; margin-bottom: 1.5rem; }
+.cheque-feats { list-style: none; margin-bottom: 1.5rem; }
+.cheque-feats li { font-size: 13px; color: #666; padding: 6px 0; border-bottom: 1px solid var(--gris-borde); display: flex; align-items: center; gap: 8px; }
+.cheque-feats li:last-child { border-bottom: none; }
+.cheque-feats li::before { content: '—'; color: var(--verde); font-weight: 900; flex-shrink: 0; }
+.plan-btn { width: 100%; padding: 13px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; border: 1px solid var(--gris-borde); background: transparent; color: var(--blanco); font-family: inherit; }
+.plan-btn:hover { border-color: rgba(0,255,136,0.4); color: var(--verde); }
+.plan-btn-solid { background: var(--verde); color: var(--negro); border-color: var(--verde); }
+.plan-btn-solid:hover { background: var(--verde-dim); }
+
+/* ── PLANES ── */
+.planes-section { padding: 4rem 1.5rem; z-index: 1; position: relative; border-top: 1px solid var(--gris-borde); }
 .planes-inner { max-width: 1100px; margin: 0 auto; }
-.planes-header { margin-bottom: 3rem; }
-.planes-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; }
-@media(max-width:720px){ .planes-grid{grid-template-columns:1fr;} .planes-section{padding:3rem 1.5rem;} }
-.plan-card {
-  background: var(--gris-card); border: 1px solid var(--gris-borde);
-  border-radius: 18px; padding: 2rem 1.75rem;
-  position: relative; overflow: hidden; transition: all 0.3s;
-}
+.planes-header { margin-bottom: 2.5rem; }
+.planes-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media(min-width:640px){ .planes-grid { grid-template-columns: repeat(3,1fr); } }
+.plan-card { background: var(--gris-card); border: 1px solid var(--gris-borde); border-radius: 18px; padding: 1.75rem; position: relative; overflow: hidden; transition: all 0.3s; }
 .plan-card:hover { transform: translateY(-4px); border-color: rgba(0,255,136,0.18); }
-.plan-card.featured {
-  border-color: rgba(0,255,136,0.5);
-  background: linear-gradient(160deg, rgba(0,255,136,0.04) 0%, var(--gris-card) 45%);
-}
-.popular-ribbon {
-  position: absolute; top: 18px; right: -26px;
-  background: var(--verde); color: var(--negro);
-  font-size: 9px; font-weight: 900; padding: 4px 38px;
-  transform: rotate(45deg); letter-spacing: 1px;
-  font-family: inherit;
-}
-.plan-type { font-size: 10px; color: var(--verde); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem; }
-.plan-amount {
-  font-size: 40px; font-weight: 900; letter-spacing: -1.5px;
-  color: var(--blanco); line-height: 1; margin-bottom: 0.4rem;
-  display: flex; align-items: flex-start; gap: 2px;
-}
-.plan-amount sup { font-size: 18px; font-weight: 700; color: var(--verde); margin-top: 6px; font-family: inherit; }
-.plan-sub { font-size: 12px; color: #444; margin-bottom: 1.5rem; }
-.plan-features { list-style: none; margin-bottom: 1.75rem; }
-.plan-features li {
-  font-size: 13px; color: #777; padding: 7px 0;
-  border-bottom: 1px solid var(--gris-borde);
-  display: flex; align-items: center; gap: 8px;
-}
+.plan-card.featured { border-color: rgba(0,255,136,0.45); background: linear-gradient(160deg, rgba(0,255,136,0.04) 0%, var(--gris-card) 45%); }
+.popular-ribbon { position: absolute; top: 17px; right: -26px; background: var(--verde); color: var(--negro); font-size: 9px; font-weight: 900; padding: 4px 38px; transform: rotate(45deg); letter-spacing: 1px; font-family: inherit; }
+.plan-type { font-size: 10px; color: var(--verde); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.75rem; }
+.plan-amount { font-size: 36px; font-weight: 900; letter-spacing: -1.5px; color: var(--blanco); line-height: 1; margin-bottom: 0.35rem; display: flex; align-items: flex-start; gap: 2px; }
+.plan-amount sup { font-size: 16px; font-weight: 700; color: var(--verde); margin-top: 5px; font-family: inherit; }
+.plan-sub { font-size: 12px; color: #333; margin-bottom: 1.25rem; }
+.plan-features { list-style: none; margin-bottom: 1.5rem; }
+.plan-features li { font-size: 13px; color: #666; padding: 6px 0; border-bottom: 1px solid var(--gris-borde); display: flex; align-items: center; gap: 8px; }
 .plan-features li:last-child { border-bottom: none; }
 .plan-features li::before { content: '—'; color: var(--verde); font-weight: 900; flex-shrink: 0; }
-.plan-btn {
-  width: 100%; padding: 13px; border-radius: 8px;
-  font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s;
-  border: 1px solid var(--gris-borde); background: transparent; color: var(--blanco);
-  font-family: inherit;
-}
-.plan-btn:hover { border-color: rgba(0,255,136,0.4); color: var(--verde); }
 .plan-card.featured .plan-btn { background: var(--verde); color: var(--negro); border-color: var(--verde); }
 .plan-card.featured .plan-btn:hover { background: var(--verde-dim); }
 
-/* ─── SIMULADOR ─── */
-.sim-section { padding: 5rem 3rem; z-index: 1; position: relative; }
-.sim-inner { max-width: 920px; margin: 0 auto; }
-.sim-header { margin-bottom: 2.5rem; }
-.sim-card {
-  background: var(--gris-card); border: 1px solid var(--gris-borde);
-  border-radius: 20px; padding: 2.5rem; position: relative; overflow: hidden;
-}
-.sim-card::before {
-  content: ''; position: absolute; top: -80px; right: -80px;
-  width: 260px; height: 260px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(0,255,136,0.06) 0%, transparent 70%);
-  pointer-events: none;
-}
-.sim-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-@media(max-width:640px){ .sim-grid{grid-template-columns:1fr;} .sim-section{padding:3rem 1.5rem;} }
-.sim-controls {}
-.sim-ctrl-label { font-size: 12px; color: #555; margin-bottom: 6px; font-weight: 600; letter-spacing: 0.3px; }
-.sim-ctrl-val { font-size: 32px; font-weight: 900; color: var(--verde); margin-bottom: 1rem; letter-spacing: -1px; font-family: inherit; }
-input[type=range] {
-  width: 100%; -webkit-appearance: none; appearance: none;
-  height: 3px; background: var(--gris-borde); border-radius: 2px;
-  outline: none; margin-bottom: 2rem; display: block;
-}
-input[type=range]::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 18px; height: 18px;
-  border-radius: 50%; background: var(--verde); cursor: pointer;
-  box-shadow: 0 0 8px rgba(0,255,136,0.45);
-}
-input[type=range]::-moz-range-thumb {
-  width: 18px; height: 18px; border-radius: 50%; background: var(--verde);
-  cursor: pointer; border: none;
-}
-.sim-tasa-nota { font-size: 11px; color: #333; margin-top: -1.5rem; margin-bottom: 1.5rem; }
-
-.sim-results {}
-.sim-res-row {
-  display: flex; justify-content: space-between; align-items: baseline;
-  padding: 0.9rem 0; border-bottom: 1px solid var(--gris-borde);
-}
+/* ── SIMULADOR ── */
+.sim-section { padding: 4rem 1.5rem; z-index: 1; position: relative; background: var(--gris-oscuro); border-top: 1px solid var(--gris-borde); }
+.sim-inner { max-width: 900px; margin: 0 auto; }
+.sim-header { margin-bottom: 2rem; }
+.sim-card { background: var(--gris-card); border: 1px solid var(--gris-borde); border-radius: 20px; padding: 2rem 1.5rem; position: relative; overflow: hidden; }
+.sim-card::before { content: ''; position: absolute; top: -80px; right: -80px; width: 250px; height: 250px; border-radius: 50%; background: radial-gradient(circle, rgba(0,255,136,0.05) 0%, transparent 70%); pointer-events: none; }
+.sim-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+@media(min-width:640px){ .sim-grid { grid-template-columns: 1fr 1fr; gap: 2.5rem; } }
+.sim-ctrl-label { font-size: 12px; color: #444; margin-bottom: 5px; font-weight: 600; letter-spacing: 0.3px; }
+.sim-ctrl-val { font-size: 28px; font-weight: 900; color: var(--verde); margin-bottom: 0.75rem; letter-spacing: -1px; font-family: inherit; }
+input[type=range] { width: 100%; -webkit-appearance: none; appearance: none; height: 3px; background: var(--gris-borde); border-radius: 2px; outline: none; margin-bottom: 1.5rem; display: block; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--verde); cursor: pointer; box-shadow: 0 0 8px rgba(0,255,136,0.45); }
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--verde); cursor: pointer; border: none; }
+.sim-tasa-nota { font-size: 11px; color: #222; margin-top: -1.25rem; margin-bottom: 1.5rem; }
+.sim-res-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.8rem 0; border-bottom: 1px solid var(--gris-borde); }
 .sim-res-row:last-of-type { border-bottom: none; }
-.sim-res-label { font-size: 13px; color: #444; }
-.sim-res-val { font-size: 18px; font-weight: 800; color: var(--blanco); font-family: inherit; }
+.sim-res-label { font-size: 13px; color: #333; }
+.sim-res-val { font-size: 17px; font-weight: 800; color: var(--blanco); font-family: inherit; }
 .sim-res-val.accent { color: var(--verde); font-size: 22px; }
-.sim-res-val.big { font-size: 24px; }
-.sim-cta { margin-top: 1.75rem; }
-.sim-disclaimer { font-size: 11px; color: #333; margin-top: 1rem; line-height: 1.5; }
+.sim-cta { margin-top: 1.5rem; }
+.sim-disclaimer { font-size: 11px; color: #222; margin-top: 0.75rem; line-height: 1.5; }
+.btn-sim { width: 100%; background: var(--verde); color: var(--negro); border: none; padding: 14px; border-radius: 8px; font-size: 14px; font-weight: 900; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+.btn-sim:hover { background: var(--verde-dim); }
 
-/* ─── REQUISITOS ─── */
-.req-section {
-  padding: 5rem 3rem; z-index: 1; position: relative;
-  background: var(--gris-oscuro);
-  border-top: 1px solid var(--gris-borde);
-  border-bottom: 1px solid var(--gris-borde);
-}
+/* ── REQUISITOS ── */
+.req-section { padding: 4rem 1.5rem; z-index: 1; position: relative; border-top: 1px solid var(--gris-borde); }
 .req-inner { max-width: 1100px; margin: 0 auto; }
-.req-header { margin-bottom: 3.5rem; }
-.req-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
-}
-@media(max-width:720px){ .req-grid{grid-template-columns:1fr;} .req-section{padding:3rem 1.5rem;} .cheques-grid{grid-template-columns:1fr !important;} }
-.req-card {
-  background: var(--gris-card);
-  border: 1px solid var(--gris-borde);
-  border-radius: 18px;
-  padding: 2rem;
-  display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: 1.5rem;
-  align-items: center;
-  transition: border-color 0.3s, transform 0.3s;
-  position: relative;
-  overflow: hidden;
-}
-.req-card::before {
-  content: '';
-  position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(135deg, rgba(0,255,136,0.025) 0%, transparent 50%);
-}
-.req-card:hover {
-  border-color: rgba(0,255,136,0.22);
-  transform: translateY(-3px);
-}
-.req-card:nth-child(1) .req-illus { --acc: rgba(0,255,136,0.9); }
-.req-card:nth-child(2) .req-illus { --acc: rgba(0,200,255,0.9); }
-.req-card:nth-child(3) .req-illus { --acc: rgba(255,200,0,0.9); }
-.req-card:nth-child(4) .req-illus { --acc: rgba(200,100,255,0.9); }
-.req-illus {
-  width: 80px; height: 80px; flex-shrink: 0;
-  background: rgba(0,255,136,0.04);
-  border: 1px solid rgba(0,255,136,0.08);
-  border-radius: 14px;
-  display: flex; align-items: center; justify-content: center;
-}
-.req-illus svg { display: block; }
-.req-text {}
-.req-tag {
-  font-size: 10px; color: var(--verde); font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px;
-}
-.req-h { font-size: 17px; font-weight: 800; color: var(--blanco); margin-bottom: 6px; line-height: 1.2; }
-.req-p { font-size: 13px; color: #555; line-height: 1.6; }
+.req-header { margin-bottom: 2.5rem; }
+.req-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media(min-width:640px){ .req-grid { grid-template-columns: repeat(2,1fr); } }
+.req-card { background: var(--gris-card); border: 1px solid var(--gris-borde); border-radius: 16px; padding: 1.5rem; display: flex; align-items: center; gap: 1.25rem; transition: border-color 0.3s, transform 0.3s; position: relative; overflow: hidden; }
+.req-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,255,136,0.02) 0%, transparent 55%); pointer-events: none; }
+.req-card:hover { border-color: rgba(0,255,136,0.2); transform: translateY(-2px); }
+.req-illus { width: 72px; height: 72px; flex-shrink: 0; background: rgba(0,255,136,0.04); border: 1px solid rgba(0,255,136,0.08); border-radius: 13px; display: flex; align-items: center; justify-content: center; }
+.req-tag { font-size: 10px; color: var(--verde); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+.req-h { font-size: 16px; font-weight: 800; color: var(--blanco); margin-bottom: 4px; }
+.req-p { font-size: 12px; color: #444; line-height: 1.55; }
 
-/* ─── FORMULARIO ─── */
-.form-section {
-  padding: 5rem 3rem; background: var(--gris-oscuro);
-  border-top: 1px solid var(--gris-borde);
-  z-index: 1; position: relative;
-}
-.form-inner {
-  max-width: 1100px; margin: 0 auto;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
-}
-@media(max-width:820px){ .form-inner{grid-template-columns:1fr; gap:2.5rem;} .form-section{padding:3rem 1.5rem;} }
-.form-left-header { margin-bottom: 2rem; }
-.form-left-desc { font-size: 15px; color: #555; line-height: 1.75; margin-bottom: 2rem; }
-.trust-items { display: flex; flex-direction: column; gap: 0.75rem; }
-.trust-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #666; }
-.trust-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--verde); flex-shrink: 0; }
-.field-group { margin-bottom: 1.1rem; }
-.field-group label { display: block; font-size: 11px; color: #444; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 7px; font-family: inherit; }
-.field-group input,
-.field-group select {
-  width: 100%; background: var(--negro); border: 1px solid var(--gris-borde);
-  border-radius: 8px; padding: 13px 14px; font-size: 14px; color: var(--blanco);
-  outline: none; transition: border-color 0.2s; font-family: inherit;
-  -webkit-appearance: none; appearance: none;
-}
-.field-group input::placeholder { color: #333; }
-.field-group input:focus, .field-group select:focus { border-color: rgba(0,255,136,0.4); }
-.field-group select { color: #888; cursor: pointer; }
+/* ── FORMULARIO ── */
+.form-section { padding: 4rem 1.5rem; background: var(--gris-oscuro); border-top: 1px solid var(--gris-borde); z-index: 1; position: relative; }
+.form-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2.5rem; align-items: start; }
+@media(min-width:820px){ .form-inner { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+.form-left-header { margin-bottom: 1.5rem; }
+.form-left-desc { font-size: 14px; color: #444; line-height: 1.75; margin-bottom: 1.75rem; }
+.trust-items { display: flex; flex-direction: column; gap: 0.65rem; }
+.trust-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #555; }
+.trust-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--verde); flex-shrink: 0; }
+.field-group { margin-bottom: 1rem; }
+.field-group label { display: block; font-size: 11px; color: #333; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; font-family: inherit; }
+.field-group input, .field-group select { width: 100%; background: var(--negro); border: 1px solid var(--gris-borde); border-radius: 8px; padding: 13px 14px; font-size: 14px; color: var(--blanco); outline: none; transition: border-color 0.2s; font-family: inherit; -webkit-appearance: none; appearance: none; }
+.field-group input::placeholder { color: #222; }
+.field-group input:focus, .field-group select:focus { border-color: rgba(0,255,136,0.35); }
+.field-group select { color: #555; cursor: pointer; }
 .field-group select option { background: #111; color: var(--blanco); }
-.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-@media(max-width:480px){ .form-row-2{grid-template-columns:1fr;} }
-.btn-form {
-  width: 100%; background: var(--verde); color: var(--negro);
-  border: none; padding: 15px; border-radius: 8px;
-  font-size: 15px; font-weight: 900; cursor: pointer; margin-top: 6px;
-  transition: all 0.2s; letter-spacing: 0.3px; font-family: inherit;
-}
-.btn-form:hover { background: var(--verde-dim); box-shadow: 0 6px 24px rgba(0,255,136,0.25); }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-form { width: 100%; background: var(--verde); color: var(--negro); border: none; padding: 15px; border-radius: 8px; font-size: 15px; font-weight: 900; cursor: pointer; margin-top: 6px; transition: all 0.2s; font-family: inherit; }
+.btn-form:hover { background: var(--verde-dim); box-shadow: 0 6px 24px rgba(0,255,136,0.2); }
 
-/* ─── WHATSAPP FLOTANTE ─── */
-.wa-float {
-  position: fixed; bottom: 28px; right: 28px; z-index: 999;
-  width: 58px; height: 58px; border-radius: 50%;
-  background: #25D366;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 4px 20px rgba(37,211,102,0.5);
-  cursor: pointer; text-decoration: none;
-  transition: transform 0.2s, box-shadow 0.2s;
-  animation: wa-pulse 3s infinite;
-}
-.wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.7); }
-@keyframes wa-pulse {
-  0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
-  50% { box-shadow: 0 4px 32px rgba(37,211,102,0.8), 0 0 0 8px rgba(37,211,102,0.1); }
-}
-.wa-tooltip {
-  position: absolute; right: 70px; top: 50%;
-  transform: translateY(-50%);
-  background: #111; border: 1px solid #1e1e1e;
-  color: #fff; font-size: 13px; font-weight: 600;
-  padding: 8px 14px; border-radius: 8px; white-space: nowrap;
-  opacity: 0; pointer-events: none; transition: opacity 0.2s;
-  font-family: inherit;
-}
-.wa-float:hover .wa-tooltip { opacity: 1; }
-
-/* ─── FAQ ─── */
-.faq-section { padding: 5rem 3rem; z-index: 1; position: relative; }
-.faq-inner { max-width: 700px; margin: 0 auto; }
-.faq-header { margin-bottom: 3rem; }
+/* ── FAQ ── */
+.faq-section { padding: 4rem 1.5rem; z-index: 1; position: relative; }
+.faq-inner { max-width: 680px; margin: 0 auto; }
+.faq-header { margin-bottom: 2.5rem; }
 .faq-item { border-bottom: 1px solid var(--gris-borde); }
-.faq-q {
-  width: 100%; background: none; border: none; color: var(--blanco);
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 1.25rem 0; font-size: 15px; font-weight: 600; cursor: pointer;
-  text-align: left; gap: 1rem; transition: color 0.2s; font-family: inherit;
-}
+.faq-q { width: 100%; background: none; border: none; color: var(--blanco); display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; font-size: 15px; font-weight: 600; cursor: pointer; text-align: left; gap: 1rem; transition: color 0.2s; font-family: inherit; }
 .faq-q:hover { color: var(--verde); }
 .faq-icon { font-size: 20px; color: var(--verde); transition: transform 0.25s; flex-shrink: 0; line-height: 1; }
 .faq-icon.open { transform: rotate(45deg); }
-.faq-a { font-size: 14px; color: #555; line-height: 1.75; padding-bottom: 1.25rem; display: none; }
+.faq-a { font-size: 14px; color: #444; line-height: 1.75; padding-bottom: 1.1rem; display: none; }
 .faq-a.open { display: block; }
 
-/* ─── FOOTER ─── */
-footer {
-  background: var(--negro); border-top: 1px solid var(--gris-borde);
-  padding: 2.5rem 3rem; z-index: 1; position: relative;
-}
-.footer-inner {
-  max-width: 1100px; margin: 0 auto;
-  display: flex; justify-content: space-between; align-items: center;
-  flex-wrap: wrap; gap: 1rem;
-}
-.footer-brand { font-size: 18px; font-weight: 900; color: var(--blanco); }
-.footer-brand span { color: var(--verde); }
-.footer-copy { font-size: 12px; color: #2a2a2a; }
-.footer-links { display: flex; gap: 1.75rem; }
-.footer-links a { font-size: 12px; color: #333; text-decoration: none; transition: color 0.2s; }
-.footer-links a:hover { color: var(--verde); }
-@media(max-width:600px){ footer{padding:2rem 1.5rem;} .footer-inner{flex-direction:column; align-items:flex-start;} }
+/* ── WHATSAPP FLOTANTE ── */
+.wa-float { position: fixed; bottom: 24px; right: 24px; z-index: 999; width: 54px; height: 54px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.45); cursor: pointer; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; animation: wapulse 3s infinite; }
+.wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.65); }
+@keyframes wapulse { 0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.45);} 50%{box-shadow:0 4px 32px rgba(37,211,102,0.7), 0 0 0 7px rgba(37,211,102,0.08);} }
+.wa-tooltip { position: absolute; right: 64px; top: 50%; transform: translateY(-50%); background: #111; border: 1px solid var(--gris-borde); color: var(--blanco); font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 7px; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; font-family: inherit; }
+.wa-float:hover .wa-tooltip { opacity: 1; }
 
-/* ─── SCROLL REVEAL ─── */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+/* ── FOOTER ── */
+footer { background: var(--negro); border-top: 1px solid var(--gris-borde); padding: 2rem 1.5rem; z-index: 1; position: relative; }
+.footer-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+@media(min-width:600px){ .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; } }
+.footer-brand { font-size: 17px; font-weight: 900; color: var(--blanco); }
+.footer-brand span { color: var(--verde); }
+.footer-copy { font-size: 12px; color: #1e1e1e; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { font-size: 12px; color: #2a2a2a; text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--verde); }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 </style>
 </head>
@@ -565,126 +473,171 @@ footer {
   </a>
   <div class="nav-links">
     <a href="#como-funciona">Cómo funciona</a>
+    <a href="#cheques">Cheques</a>
     <a href="#planes">Planes</a>
     <a href="#simular">Simular</a>
     <a href="#solicitar">Solicitar</a>
   </div>
-  <button class="nav-cta" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Solicitar ahora →</button>
+  <button class="nav-cta" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Solicitar →</button>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
-    <div class="hero-text reveal">
-      <!-- CARRUSEL HERO -->
-      <div class="hero-carousel">
 
-        <!-- Slide 1: Créditos Personales -->
-        <div class="hslide active">
-          <div class="hero-tag"><span class="tag-dot"></span>Acreditación en 24hs</div>
-          <h1>
-            <span class="line-outline">Dinero</span>
-            <span class="line-green">cuando</span>
-            <span class="line-white">lo necesitás.</span>
-          </h1>
-          <p class="hero-desc">Sin filas. Sin papelerío. Sin excusas. Créditos personales de hasta $500.000 con aprobación instantánea.</p>
-          <div class="hero-btns">
-            <button class="btn-main" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Quiero mi crédito →</button>
-            <button class="btn-ghost" onclick="document.getElementById('simular').scrollIntoView({behavior:'smooth'})">Simular cuotas</button>
-          </div>
+    <!-- IZQUIERDA: carrusel de texto -->
+    <div class="hero-left reveal">
+
+      <!-- SLIDE 0 -->
+      <div class="hslide active">
+        <div class="hero-tag"><span class="tag-dot"></span>Acreditación en 24hs</div>
+        <h1><span class="ln-outline">Dinero</span><span class="ln-green">cuando</span><span class="ln-white">lo necesitás.</span></h1>
+        <p class="hero-desc">Sin filas. Sin papelerío. Créditos personales de hasta $500.000 con aprobación instantánea.</p>
+        <div class="hero-btns">
+          <button class="btn-main" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Quiero mi crédito →</button>
+          <button class="btn-ghost" onclick="document.getElementById('simular').scrollIntoView({behavior:'smooth'})">Simular cuotas</button>
         </div>
-
-        <!-- Slide 2: Compra de Cheques -->
-        <div class="hslide">
-          <div class="hero-tag"><span class="tag-dot"></span>Operatoria 100% digital</div>
-          <h1>
-            <span class="line-outline">Compra</span>
-            <span class="line-green">de cheques</span>
-            <span class="line-white">al instante.</span>
-          </h1>
-          <p class="hero-desc">Vendé tus cheques físicos o de pago diferido y obtené liquidez inmediata. Tasas competitivas, sin burocracia.</p>
-          <div class="hero-btns">
-            <button class="btn-main" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Consultar ahora →</button>
-            <button class="btn-ghost" onclick="document.getElementById('cheques').scrollIntoView({behavior:'smooth'})">Saber más</button>
-          </div>
-        </div>
-
-        <!-- Slide 3: eCheq -->
-        <div class="hslide">
-          <div class="hero-tag"><span class="tag-dot"></span>Nuevo — eCheq electrónico</div>
-          <h1>
-            <span class="line-outline">eCheq:</span>
-            <span class="line-green">rápido,</span>
-            <span class="line-white">sin papel.</span>
-          </h1>
-          <p class="hero-desc">Operamos eCheqs del BCRA: endoso, negociación y descuento 100% electrónico. Disponible las 24hs, los 7 días.</p>
-          <div class="hero-btns">
-            <button class="btn-main" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Operar eCheq →</button>
-            <button class="btn-ghost" onclick="document.getElementById('cheques').scrollIntoView({behavior:'smooth'})">Saber más</button>
-          </div>
-        </div>
-
       </div>
 
-      <!-- Dots del carrusel -->
-      <div class="hslide-dots">
-        <button class="hdot active" onclick="goSlide(0)"></button>
-        <button class="hdot" onclick="goSlide(1)"></button>
-        <button class="hdot" onclick="goSlide(2)"></button>
+      <!-- SLIDE 1 -->
+      <div class="hslide">
+        <div class="hero-tag"><span class="tag-dot"></span>Liquidez inmediata</div>
+        <h1><span class="ln-outline">Cheques</span><span class="ln-green">en efectivo</span><span class="ln-white">hoy mismo.</span></h1>
+        <p class="hero-desc">Vendé tus cheques físicos o de pago diferido y obtené el dinero antes del vencimiento. Sin esperas.</p>
+        <div class="hero-btns">
+          <button class="btn-main" onclick="document.getElementById('cheques').scrollIntoView({behavior:'smooth'})">Ver más →</button>
+          <button class="btn-ghost" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Consultar tasa</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 -->
+      <div class="hslide">
+        <div class="hero-tag"><span class="tag-dot"></span>BCRA · 24/7</div>
+        <h1><span class="ln-outline">eCheq:</span><span class="ln-green">sin papel,</span><span class="ln-white">sin límites.</span></h1>
+        <p class="hero-desc">Endosá, negociá y cobrá eCheqs del BCRA desde tu celular. Disponible todos los días, a toda hora.</p>
+        <div class="hero-btns">
+          <button class="btn-main" onclick="document.getElementById('cheques').scrollIntoView({behavior:'smooth'})">Operar eCheq →</button>
+          <button class="btn-ghost" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Consultar</button>
+        </div>
+      </div>
+
+      <!-- Dots -->
+      <div class="slide-dots">
+        <button class="sdot active" onclick="goSlide(0)"></button>
+        <button class="sdot" onclick="goSlide(1)"></button>
+        <button class="sdot" onclick="goSlide(2)"></button>
       </div>
     </div>
-    <div class="hero-visual reveal">
-      <div class="card-glow"></div>
-      <div class="credit-card">
-        <div class="card-logo-row">
-          <div class="card-brand">FLASH<br>CREDIT</div>
-          <div class="card-chip"></div>
-        </div>
-        <div class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;2026</div>
-        <div class="card-bottom">
-          <div>
-            <div class="card-holder-label">Titular</div>
-            <div class="card-holder-name">TU NOMBRE</div>
+
+    <!-- DERECHA: visual sincronizado -->
+    <div class="hero-right reveal">
+
+      <!-- VISUAL 0: Tarjeta de crédito -->
+      <div class="hvisual active" id="vis0">
+        <div class="vis-card-wrap">
+          <div class="vis-glow"></div>
+          <div class="credit-card">
+            <div class="card-line"></div>
+            <div class="card-logo-row">
+              <div class="card-brand">FLASH<br/>CREDIT</div>
+              <div class="card-chip"></div>
+            </div>
+            <div class="card-number">•••• &nbsp;•••• &nbsp;•••• &nbsp;2026</div>
+            <div class="card-bottom">
+              <div>
+                <div class="card-holder-lbl">Titular</div>
+                <div class="card-holder-name">TU NOMBRE</div>
+              </div>
+              <svg width="40" height="25" viewBox="0 0 40 25"><circle cx="14" cy="12" r="12" fill="rgba(0,255,136,0.22)"/><circle cx="26" cy="12" r="12" fill="rgba(0,255,136,0.42)"/></svg>
+            </div>
           </div>
-          <svg class="card-circles" width="42" height="26" viewBox="0 0 42 26">
-            <circle cx="15" cy="13" r="13" fill="rgba(0,255,136,0.25)"/>
-            <circle cx="27" cy="13" r="13" fill="rgba(0,255,136,0.45)"/>
-          </svg>
+          <div class="badge-float badge1"><div class="blbl">Aprobado</div><div class="bval">✓ OK</div></div>
+          <div class="badge-float badge2"><div class="blbl">Acreditado</div><div class="bval">$200K</div></div>
+          <div class="badge-float badge3"><div class="blbl">Tiempo</div><div class="bval">24hs</div></div>
         </div>
       </div>
-      <div class="badge-float badge1">
-        <div style="font-size:10px;color:#444;">Aprobado</div>
-        <div class="bval">✓ OK</div>
+
+      <!-- VISUAL 1: Cheque físico -->
+      <div class="hvisual" id="vis1">
+        <div class="cheque-wrap">
+          <div class="cheque-glow"></div>
+          <div class="cheque">
+            <div class="cheque-band"></div>
+            <div class="cheque-row1">
+              <div class="cheque-banco">Flash Credit S.A.</div>
+              <div class="cheque-num">N° 00124857</div>
+            </div>
+            <div class="cheque-monto-label">Importe</div>
+            <div class="cheque-monto">$200.000 <span>ARS</span></div>
+            <div class="cheque-linea-firma">
+              <div><div class="ch-line"></div><div class="ch-label">Fecha</div></div>
+              <div><div class="ch-line"></div><div class="ch-label">Librador</div></div>
+              <div><div class="ch-line"></div><div class="ch-label">Firma</div></div>
+            </div>
+          </div>
+          <div class="cheque-badge cbadge1"><div class="cblbl">Liquidez</div><div class="cbval">= día</div></div>
+          <div class="cheque-badge cbadge2"><div class="cblbl">Sin esperas</div><div class="cbval">Hoy</div></div>
+        </div>
       </div>
-      <div class="badge-float badge2">
-        <div style="font-size:10px;color:#444;">Acreditado</div>
-        <div class="bval">$200K</div>
+
+      <!-- VISUAL 2: eCheq -->
+      <div class="hvisual" id="vis2">
+        <div class="echeq-wrap">
+          <div class="echeq-glow"></div>
+          <div class="echeq">
+            <div class="echeq-topline"></div>
+            <div class="echeq-header">
+              <div class="echeq-brand">eCheq</div>
+              <div class="echeq-bcra">BCRA</div>
+            </div>
+            <div class="echeq-qr">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <rect x="2" y="2" width="14" height="14" rx="2" stroke="#00FF88" stroke-width="1.5" fill="rgba(0,255,136,0.08)"/>
+                <rect x="5" y="5" width="8" height="8" rx="1" fill="rgba(0,255,136,0.3)"/>
+                <rect x="20" y="2" width="14" height="14" rx="2" stroke="#00FF88" stroke-width="1.5" fill="rgba(0,255,136,0.08)"/>
+                <rect x="23" y="5" width="8" height="8" rx="1" fill="rgba(0,255,136,0.3)"/>
+                <rect x="2" y="20" width="14" height="14" rx="2" stroke="#00FF88" stroke-width="1.5" fill="rgba(0,255,136,0.08)"/>
+                <rect x="5" y="23" width="8" height="8" rx="1" fill="rgba(0,255,136,0.3)"/>
+                <rect x="20" y="20" width="4" height="4" rx="1" fill="rgba(0,255,136,0.5)"/>
+                <rect x="26" y="20" width="4" height="4" rx="1" fill="rgba(0,255,136,0.5)"/>
+                <rect x="20" y="26" width="4" height="4" rx="1" fill="rgba(0,255,136,0.5)"/>
+                <rect x="26" y="26" width="4" height="4" rx="1" fill="rgba(0,255,136,0.5)"/>
+                <rect x="32" y="20" width="2" height="2" rx="0.5" fill="rgba(0,255,136,0.3)"/>
+              </svg>
+            </div>
+            <div class="echeq-monto-lbl">Importe</div>
+            <div class="echeq-monto">$<em>350.000</em></div>
+            <div class="echeq-row"><span class="echeq-key">Estado</span><span class="echeq-val echeq-val-green">ACTIVO ✓</span></div>
+            <div class="echeq-row"><span class="echeq-key">Tipo</span><span class="echeq-val">Pago diferido</span></div>
+            <div class="echeq-row"><span class="echeq-key">ID</span><span class="echeq-val">ECH-2026-4857</span></div>
+          </div>
+          <div class="echeq-badge ebadge1"><div class="eblbl">Disponible</div><div class="ebval">24/7</div></div>
+          <div class="echeq-badge ebadge2"><div class="eblbl">Endosos</div><div class="ebval">∞</div></div>
+          <div class="echeq-badge ebadge3"><div class="eblbl">Regulado</div><div class="ebval">BCRA</div></div>
+        </div>
       </div>
-      <div class="badge-float badge3">
-        <div style="font-size:10px;color:#444;">Tiempo</div>
-        <div class="bval">24hs</div>
-      </div>
+
     </div>
   </div>
 </section>
 
 <!-- TICKER -->
 <div class="ticker-wrap">
-  <div class="ticker-track" id="ticker">
-    <span class="ticker-item">APROBACIÓN INMEDIATA <span>✦</span></span>
+  <div class="ticker-track">
+    <span class="ticker-item">CRÉDITOS PERSONALES <span>✦</span></span>
+    <span class="ticker-item">COMPRA DE CHEQUES <span>✦</span></span>
+    <span class="ticker-item">ECHEQ ELECTRÓNICO <span>✦</span></span>
+    <span class="ticker-item">24HS ACREDITACIÓN <span>✦</span></span>
     <span class="ticker-item">HASTA $500.000 <span>✦</span></span>
     <span class="ticker-item">SIN GARANTE <span>✦</span></span>
+    <span class="ticker-item">100% DIGITAL <span>✦</span></span>
+    <span class="ticker-item">CRÉDITOS PERSONALES <span>✦</span></span>
+    <span class="ticker-item">COMPRA DE CHEQUES <span>✦</span></span>
+    <span class="ticker-item">ECHEQ ELECTRÓNICO <span>✦</span></span>
     <span class="ticker-item">24HS ACREDITACIÓN <span>✦</span></span>
-    <span class="ticker-item">PROCESO 100% DIGITAL <span>✦</span></span>
-    <span class="ticker-item">CUOTAS FIJAS <span>✦</span></span>
-    <span class="ticker-item">SIN LETRA CHICA <span>✦</span></span>
-    <span class="ticker-item">APROBACIÓN INMEDIATA <span>✦</span></span>
     <span class="ticker-item">HASTA $500.000 <span>✦</span></span>
     <span class="ticker-item">SIN GARANTE <span>✦</span></span>
-    <span class="ticker-item">24HS ACREDITACIÓN <span>✦</span></span>
-    <span class="ticker-item">PROCESO 100% DIGITAL <span>✦</span></span>
-    <span class="ticker-item">CUOTAS FIJAS <span>✦</span></span>
-    <span class="ticker-item">SIN LETRA CHICA <span>✦</span></span>
+    <span class="ticker-item">100% DIGITAL <span>✦</span></span>
   </div>
 </div>
 
@@ -693,18 +646,9 @@ footer {
   <div class="stats-inner reveal">
     <div class="stats-eyebrow">Flash Credit en números</div>
     <div class="stats-grid">
-      <div class="stat-block">
-        <div class="stat-num"><em>+5</em>mil</div>
-        <div class="stat-desc">Clientes que ya confiaron en nosotros y recibieron su dinero.</div>
-      </div>
-      <div class="stat-block">
-        <div class="stat-num">$<em>500</em>K</div>
-        <div class="stat-desc">Monto máximo disponible sin garante ni papeleo.</div>
-      </div>
-      <div class="stat-block">
-        <div class="stat-num"><em>24</em>hs</div>
-        <div class="stat-desc">Tiempo máximo de acreditación una vez aprobado tu crédito.</div>
-      </div>
+      <div class="stat-block"><div class="stat-num"><em>+5</em>mil</div><div class="stat-desc">Clientes que ya confiaron y recibieron su dinero.</div></div>
+      <div class="stat-block"><div class="stat-num">$<em>500</em>K</div><div class="stat-desc">Monto máximo sin garante ni papeleo.</div></div>
+      <div class="stat-block"><div class="stat-num"><em>24</em>hs</div><div class="stat-desc">Tiempo máximo de acreditación una vez aprobado.</div></div>
     </div>
   </div>
 </section>
@@ -714,33 +658,66 @@ footer {
   <div class="how-inner">
     <div class="how-header reveal">
       <div class="section-eyebrow">Proceso</div>
-      <h2 class="section-h2">Tres pasos.<br><span>Sin vueltas.</span></h2>
-      <p class="section-lead">Lo diseñamos para que cualquiera lo pueda hacer desde el celular en menos de 5 minutos.</p>
+      <h2 class="section-h2">Tres pasos.<br/><span>Sin vueltas.</span></h2>
+      <p class="section-lead">Lo diseñamos para que cualquiera lo haga desde el celular en menos de 5 minutos.</p>
     </div>
     <div class="steps-timeline reveal">
       <div class="step-item">
         <div class="step-num">01</div>
-        <div class="step-icon-wrap">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12h6M9 16h4M7 4H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2h-2M9 4a2 2 0 002 2h2a2 2 0 002-2M9 4a2 2 0 012-2h2a2 2 0 012 2" stroke="#00FF88" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </div>
+        <div class="step-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12h6M9 16h4M7 4H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2h-2M9 4a2 2 0 002 2h2a2 2 0 002-2M9 4a2 2 0 012-2h2a2 2 0 012 2" stroke="#00FF88" stroke-width="1.8" stroke-linecap="round"/></svg></div>
         <div class="step-h">Completá el formulario</div>
         <p class="step-p">Nombre, DNI y datos básicos. Sin turnos, sin filas, desde donde estés.</p>
       </div>
       <div class="step-item">
         <div class="step-num">02</div>
-        <div class="step-icon-wrap">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#00FF88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
+        <div class="step-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#00FF88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="step-h">Aprobación al instante</div>
         <p class="step-p">Analizamos tu solicitud y te avisamos por WhatsApp. Sin esperas.</p>
       </div>
       <div class="step-item">
         <div class="step-num">03</div>
-        <div class="step-icon-wrap">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="#00FF88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
+        <div class="step-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke="#00FF88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="step-h">Plata en tu cuenta</div>
-        <p class="step-p">CBU o CVU, en menos de 24 horas el dinero ya está. Sin excusas.</p>
+        <p class="step-p">CBU o CVU. En menos de 24 horas el dinero ya está. Sin excusas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHEQUES Y ECHEQ -->
+<section class="cheques-section" id="cheques">
+  <div class="cheques-inner">
+    <div class="cheques-header reveal">
+      <div class="section-eyebrow">Servicios financieros</div>
+      <h2 class="section-h2">Cheques y <span>eCheq.</span></h2>
+      <p class="section-lead">Convertí tus cheques en liquidez inmediata. Operamos cheques físicos y electrónicos con la mejor tasa.</p>
+    </div>
+    <div class="cheques-grid reveal">
+      <div class="cheque-card">
+        <div class="cheque-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="3" stroke="#00FF88" stroke-width="1.8"/><line x1="2" y1="9" x2="22" y2="9" stroke="#00FF88" stroke-width="1.8"/><line x1="6" y1="13" x2="10" y2="13" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/><line x1="6" y1="16" x2="14" y2="16" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="cheque-card-tag">Cheques físicos</div>
+        <div class="cheque-card-h">Compra de cheques</div>
+        <p class="cheque-card-p">Compramos tus cheques de pago diferido y obtenés el dinero hoy. Sin esperar el vencimiento.</p>
+        <ul class="cheque-feats">
+          <li>Cheques comunes y diferidos</li>
+          <li>Acreditación el mismo día</li>
+          <li>Tasas competitivas y transparentes</li>
+          <li>Sin costos ocultos</li>
+        </ul>
+        <button class="plan-btn" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Consultar tasa →</button>
+      </div>
+      <div class="cheque-card featured">
+        <div class="cheque-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#00FF88" stroke-width="1.8"/><path d="M8 12h8M8 8h5M8 16h3" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/><circle cx="18" cy="6" r="3" fill="var(--negro)" stroke="#00FF88" stroke-width="1.5"/><path d="M17 6l.8.8L19.5 5" stroke="#00FF88" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="cheque-card-tag">100% electrónico</div>
+        <div class="cheque-card-h">eCheq</div>
+        <p class="cheque-card-p">El eCheq es el cheque electrónico regulado por el BCRA. Endosá, avalá y cobrá sin papel desde tu celular.</p>
+        <ul class="cheque-feats">
+          <li>Endoso y negociación sin límites</li>
+          <li>Operamos los 7 días, las 24 horas</li>
+          <li>Mayor seguridad que el papel</li>
+          <li>Trazabilidad completa BCRA</li>
+        </ul>
+        <button class="plan-btn plan-btn-solid" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Operar eCheq →</button>
       </div>
     </div>
   </div>
@@ -751,19 +728,14 @@ footer {
   <div class="planes-inner">
     <div class="planes-header reveal">
       <div class="section-eyebrow">Créditos disponibles</div>
-      <h2 class="section-h2">Elegí el tuyo.<br><span>Sin compromiso.</span></h2>
+      <h2 class="section-h2">Elegí el tuyo.<br/><span>Sin compromiso.</span></h2>
     </div>
     <div class="planes-grid reveal">
       <div class="plan-card">
         <div class="plan-type">Express</div>
         <div class="plan-amount"><sup>$</sup>50.000</div>
         <div class="plan-sub">Ideal para emergencias</div>
-        <ul class="plan-features">
-          <li>Hasta 6 cuotas fijas</li>
-          <li>Sin garante</li>
-          <li>Respuesta inmediata</li>
-          <li>Solo con DNI</li>
-        </ul>
+        <ul class="plan-features"><li>Hasta 6 cuotas fijas</li><li>Sin garante</li><li>Respuesta inmediata</li><li>Solo con DNI</li></ul>
         <button class="plan-btn" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Solicitar Express</button>
       </div>
       <div class="plan-card featured">
@@ -771,85 +743,16 @@ footer {
         <div class="plan-type">Personal</div>
         <div class="plan-amount"><sup>$</sup>200.000</div>
         <div class="plan-sub">El más elegido</div>
-        <ul class="plan-features">
-          <li>Hasta 24 cuotas fijas</li>
-          <li>Sin garante</li>
-          <li>Tasa preferencial</li>
-          <li>Cancelación sin cargo</li>
-        </ul>
+        <ul class="plan-features"><li>Hasta 24 cuotas fijas</li><li>Sin garante</li><li>Tasa preferencial</li><li>Cancelación sin cargo</li></ul>
         <button class="plan-btn" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Solicitar Personal</button>
       </div>
       <div class="plan-card">
         <div class="plan-type">Plus</div>
         <div class="plan-amount"><sup>$</sup>500.000</div>
         <div class="plan-sub">Para proyectos grandes</div>
-        <ul class="plan-features">
-          <li>Hasta 36 cuotas fijas</li>
-          <li>Con garante requerido</li>
-          <li>Mejor tasa del mercado</li>
-          <li>Asesor exclusivo</li>
-        </ul>
+        <ul class="plan-features"><li>Hasta 36 cuotas fijas</li><li>Con garante requerido</li><li>Mejor tasa del mercado</li><li>Asesor exclusivo</li></ul>
         <button class="plan-btn" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Solicitar Plus</button>
       </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- CHEQUES Y ECHEQ -->
-<section style="padding:5rem 3rem; z-index:1; position:relative; background:var(--gris-oscuro); border-top:1px solid var(--gris-borde); border-bottom:1px solid var(--gris-borde);" id="cheques">
-  <div style="max-width:1100px; margin:0 auto;">
-    <div class="reveal" style="margin-bottom:3.5rem;">
-      <div class="section-eyebrow">Servicios financieros</div>
-      <h2 class="section-h2">Cheques y <span>eCheq.</span></h2>
-      <p class="section-lead">Convertí tus cheques en liquidez inmediata. Operamos cheques físicos y electrónicos (eCheq) con la mejor tasa del mercado.</p>
-    </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;" class="reveal cheques-grid">
-
-      <!-- Compra de cheques físicos -->
-      <div style="background:var(--gris-card); border:1px solid var(--gris-borde); border-radius:18px; padding:2rem; position:relative; overflow:hidden; transition:all 0.3s;">
-        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,136,0.03) 0%,transparent 55%);pointer-events:none;"></div>
-        <div style="display:flex; align-items:center; gap:14px; margin-bottom:1.5rem;">
-          <div style="width:52px;height:52px;border-radius:12px;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="3" stroke="#00FF88" stroke-width="1.8"/><line x1="2" y1="9" x2="22" y2="9" stroke="#00FF88" stroke-width="1.8"/><line x1="6" y1="13" x2="10" y2="13" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/><line x1="6" y1="16" x2="14" y2="16" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/></svg>
-          </div>
-          <div>
-            <div style="font-size:10px;color:var(--verde);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;">Cheques físicos</div>
-            <div style="font-size:19px;font-weight:800;color:var(--blanco);line-height:1.1;">Compra de cheques</div>
-          </div>
-        </div>
-        <p style="font-size:14px;color:#555;line-height:1.7;margin-bottom:1.5rem;">Compramos tus cheques de pago diferido y obtenés el dinero hoy. Sin esperar el vencimiento, sin trámites complicados. Ideal para empresas y comercios que necesitan liquidez inmediata.</p>
-        <ul style="list-style:none;margin-bottom:1.75rem;">
-          <li style="font-size:13px;color:#777;padding:6px 0;border-bottom:1px solid var(--gris-borde);display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Cheques comunes y de pago diferido</li>
-          <li style="font-size:13px;color:#777;padding:6px 0;border-bottom:1px solid var(--gris-borde);display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Acreditación el mismo día</li>
-          <li style="font-size:13px;color:#777;padding:6px 0;border-bottom:1px solid var(--gris-borde);display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Tasas competitivas y transparentes</li>
-          <li style="font-size:13px;color:#777;padding:6px 0;display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Sin costos ocultos</li>
-        </ul>
-        <button class="plan-btn" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Consultar tasa →</button>
-      </div>
-
-      <!-- eCheq -->
-      <div style="background:var(--gris-card); border:1px solid rgba(0,255,136,0.3); border-radius:18px; padding:2rem; position:relative; overflow:hidden; transition:all 0.3s; background:linear-gradient(160deg,rgba(0,255,136,0.04) 0%,var(--gris-card) 45%);">
-        <div style="position:absolute;top:16px;right:16px;background:var(--verde);color:var(--negro);font-size:10px;font-weight:900;padding:4px 12px;border-radius:100px;letter-spacing:1px;">BCRA</div>
-        <div style="display:flex; align-items:center; gap:14px; margin-bottom:1.5rem;">
-          <div style="width:52px;height:52px;border-radius:12px;background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#00FF88" stroke-width="1.8"/><path d="M8 12h8M8 8h5M8 16h3" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/><circle cx="18" cy="6" r="3" fill="var(--negro)" stroke="#00FF88" stroke-width="1.5"/><path d="M17 6l.8.8L19.5 5" stroke="#00FF88" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div>
-            <div style="font-size:10px;color:var(--verde);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;">100% electrónico</div>
-            <div style="font-size:19px;font-weight:800;color:var(--blanco);line-height:1.1;">eCheq</div>
-          </div>
-        </div>
-        <p style="font-size:14px;color:#555;line-height:1.7;margin-bottom:1.5rem;">El eCheq es el cheque electrónico regulado por el BCRA. Se crea, endosa, avala y cobra por medios digitales desde el homebanking o celular. Sin papel, sin riesgos de extravío, disponible 24/7.</p>
-        <ul style="list-style:none;margin-bottom:1.75rem;">
-          <li style="font-size:13px;color:#777;padding:6px 0;border-bottom:1px solid var(--gris-borde);display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Endoso y negociación electrónica sin límites</li>
-          <li style="font-size:13px;color:#777;padding:6px 0;border-bottom:1px solid var(--gris-borde);display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Operamos los 7 días, las 24 horas</li>
-          <li style="font-size:13px;color:#777;padding:6px 0;border-bottom:1px solid var(--gris-borde);display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Mayor seguridad que el cheque en papel</li>
-          <li style="font-size:13px;color:#777;padding:6px 0;display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Trazabilidad completa regulada por BCRA</li>
-        </ul>
-        <button class="plan-btn" style="background:var(--verde);color:var(--negro);border-color:var(--verde);font-weight:800;" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Operar eCheq →</button>
-      </div>
-
     </div>
   </div>
 </section>
@@ -864,7 +767,7 @@ footer {
     </div>
     <div class="sim-card">
       <div class="sim-grid">
-        <div class="sim-controls">
+        <div>
           <div class="sim-ctrl-label">¿Cuánto necesitás?</div>
           <div class="sim-ctrl-val" id="sim-monto-val">$100.000</div>
           <input type="range" id="sim-monto" min="10000" max="500000" step="5000" value="100000" oninput="calcSim()"/>
@@ -873,27 +776,13 @@ footer {
           <input type="range" id="sim-cuotas" min="1" max="36" step="1" value="12" oninput="calcSim()"/>
           <div class="sim-tasa-nota">Tasa: 15% mensual × cantidad de meses</div>
         </div>
-        <div class="sim-results">
-          <div class="sim-res-row">
-            <div class="sim-res-label">Capital solicitado</div>
-            <div class="sim-res-val" id="res-capital">$100.000</div>
-          </div>
-          <div class="sim-res-row">
-            <div class="sim-res-label">Intereses totales</div>
-            <div class="sim-res-val" id="res-intereses">$180.000</div>
-          </div>
-          <div class="sim-res-row">
-            <div class="sim-res-label">Total a devolver</div>
-            <div class="sim-res-val big" id="res-total">$280.000</div>
-          </div>
-          <div class="sim-res-row">
-            <div class="sim-res-label">Cuota mensual</div>
-            <div class="sim-res-val accent" id="res-cuota">$23.333</div>
-          </div>
-          <div class="sim-cta">
-            <button class="btn-main" style="width:100%;justify-content:center;" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Solicitar este crédito →</button>
-          </div>
-          <div class="sim-disclaimer">* Valores estimados. La tasa y condiciones finales se informan al momento de la aprobación.</div>
+        <div>
+          <div class="sim-res-row"><div class="sim-res-label">Capital solicitado</div><div class="sim-res-val" id="res-capital">$100.000</div></div>
+          <div class="sim-res-row"><div class="sim-res-label">Intereses totales</div><div class="sim-res-val" id="res-intereses">$180.000</div></div>
+          <div class="sim-res-row"><div class="sim-res-label">Total a devolver</div><div class="sim-res-val" id="res-total">$280.000</div></div>
+          <div class="sim-res-row"><div class="sim-res-label">Cuota mensual</div><div class="sim-res-val accent" id="res-cuota">$23.333</div></div>
+          <div class="sim-cta"><button class="btn-sim" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Solicitar este crédito →</button></div>
+          <div class="sim-disclaimer">* Valores estimados. Condiciones finales se informan al momento de la aprobación.</div>
         </div>
       </div>
     </div>
@@ -906,128 +795,25 @@ footer {
     <div class="req-header reveal">
       <div class="section-eyebrow">Requisitos</div>
       <h2 class="section-h2">Solo lo <span>esencial.</span></h2>
-      <p class="section-lead">Sin burocracia. Sin filas. Lo mínimo para que el dinero llegue a tu cuenta lo antes posible.</p>
+      <p class="section-lead">Sin burocracia. Lo mínimo para que el dinero llegue a tu cuenta lo antes posible.</p>
     </div>
     <div class="req-grid reveal">
-
-      <!-- DNI -->
       <div class="req-card">
-        <div class="req-illus">
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Documento base -->
-            <rect x="8" y="6" width="32" height="36" rx="5" fill="rgba(0,255,136,0.06)" stroke="rgba(0,255,136,0.3)" stroke-width="1.5"/>
-            <!-- Foto ID simulada -->
-            <rect x="12" y="11" width="11" height="13" rx="3" fill="rgba(0,255,136,0.12)" stroke="rgba(0,255,136,0.35)" stroke-width="1"/>
-            <!-- Cabeza -->
-            <circle cx="17.5" cy="15" r="3" fill="rgba(0,255,136,0.5)"/>
-            <!-- Cuerpo -->
-            <path d="M13 24 Q17.5 20 22 24" fill="rgba(0,255,136,0.3)" stroke="rgba(0,255,136,0.4)" stroke-width="0.5"/>
-            <!-- Líneas de texto -->
-            <rect x="26" y="13" width="10" height="2" rx="1" fill="rgba(0,255,136,0.5)"/>
-            <rect x="26" y="17" width="8" height="2" rx="1" fill="rgba(0,255,136,0.3)"/>
-            <rect x="26" y="21" width="6" height="2" rx="1" fill="rgba(0,255,136,0.2)"/>
-            <!-- Líneas inferiores -->
-            <rect x="12" y="28" width="24" height="2" rx="1" fill="rgba(0,255,136,0.2)"/>
-            <rect x="12" y="32" width="18" height="2" rx="1" fill="rgba(0,255,136,0.15)"/>
-            <rect x="12" y="36" width="20" height="2" rx="1" fill="rgba(0,255,136,0.1)"/>
-            <!-- Chip neón -->
-            <circle cx="36" cy="38" r="4" fill="rgba(0,255,136,0.15)" stroke="rgba(0,255,136,0.6)" stroke-width="1"/>
-            <text x="36" y="41" text-anchor="middle" font-size="5" fill="rgba(0,255,136,0.9)" font-weight="900" font-family="monospace">✓</text>
-          </svg>
-        </div>
-        <div class="req-text">
-          <div class="req-tag">01 — Identidad</div>
-          <div class="req-h">DNI vigente</div>
-          <p class="req-p">DNI argentino actualizado. Frente y dorso. Sin excepciones, sin alternativas.</p>
-        </div>
+        <div class="req-illus"><svg width="34" height="34" viewBox="0 0 48 48" fill="none"><rect x="8" y="6" width="32" height="36" rx="5" fill="rgba(0,255,136,0.06)" stroke="rgba(0,255,136,0.3)" stroke-width="1.5"/><rect x="12" y="11" width="11" height="13" rx="3" fill="rgba(0,255,136,0.12)" stroke="rgba(0,255,136,0.35)" stroke-width="1"/><circle cx="17.5" cy="15" r="3" fill="rgba(0,255,136,0.5)"/><path d="M13 24 Q17.5 20 22 24" fill="rgba(0,255,136,0.3)"/><rect x="26" y="13" width="10" height="2" rx="1" fill="rgba(0,255,136,0.5)"/><rect x="26" y="17" width="8" height="2" rx="1" fill="rgba(0,255,136,0.3)"/><rect x="12" y="28" width="24" height="2" rx="1" fill="rgba(0,255,136,0.2)"/><rect x="12" y="32" width="18" height="2" rx="1" fill="rgba(0,255,136,0.15)"/><circle cx="36" cy="38" r="4" fill="rgba(0,255,136,0.15)" stroke="rgba(0,255,136,0.6)" stroke-width="1"/><text x="36" y="41" text-anchor="middle" font-size="5" fill="rgba(0,255,136,0.9)" font-weight="900" font-family="monospace">✓</text></svg></div>
+        <div><div class="req-tag">01 — Identidad</div><div class="req-h">DNI vigente</div><p class="req-p">DNI argentino actualizado. Frente y dorso.</p></div>
       </div>
-
-      <!-- Ingresos -->
       <div class="req-card">
-        <div class="req-illus">
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Fondo carta -->
-            <rect x="6" y="10" width="36" height="28" rx="5" fill="rgba(0,200,255,0.05)" stroke="rgba(0,200,255,0.25)" stroke-width="1.5"/>
-            <!-- Barras de gráfico -->
-            <rect x="11" y="28" width="5" height="6" rx="1.5" fill="rgba(0,200,255,0.3)"/>
-            <rect x="19" y="22" width="5" height="12" rx="1.5" fill="rgba(0,200,255,0.5)"/>
-            <rect x="27" y="17" width="5" height="17" rx="1.5" fill="rgba(0,200,255,0.7)"/>
-            <!-- Línea de tendencia -->
-            <polyline points="13.5,27 21.5,21 29.5,16 37,12" stroke="rgba(0,200,255,0.9)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2,1"/>
-            <!-- Punto final brillante -->
-            <circle cx="37" cy="12" r="2.5" fill="rgba(0,200,255,0.9)"/>
-            <!-- Signo $ flotante -->
-            <circle cx="37" cy="30" r="6" fill="rgba(0,200,255,0.1)" stroke="rgba(0,200,255,0.3)" stroke-width="1"/>
-            <text x="37" y="33" text-anchor="middle" font-size="7" fill="rgba(0,200,255,0.9)" font-weight="900" font-family="monospace">$</text>
-          </svg>
-        </div>
-        <div class="req-text">
-          <div class="req-tag">02 — Solvencia</div>
-          <div class="req-h">Constancia de ingresos</div>
-          <p class="req-p">Recibo de sueldo, constancia de monotributo o declaración jurada de ingresos.</p>
-        </div>
+        <div class="req-illus"><svg width="34" height="34" viewBox="0 0 48 48" fill="none"><rect x="6" y="10" width="36" height="28" rx="5" fill="rgba(0,200,255,0.05)" stroke="rgba(0,200,255,0.25)" stroke-width="1.5"/><rect x="11" y="28" width="5" height="6" rx="1.5" fill="rgba(0,200,255,0.3)"/><rect x="19" y="22" width="5" height="12" rx="1.5" fill="rgba(0,200,255,0.5)"/><rect x="27" y="17" width="5" height="17" rx="1.5" fill="rgba(0,200,255,0.7)"/><polyline points="13.5,27 21.5,21 29.5,16 37,12" stroke="rgba(0,200,255,0.9)" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="37" cy="12" r="2.5" fill="rgba(0,200,255,0.9)"/></svg></div>
+        <div><div class="req-tag">02 — Solvencia</div><div class="req-h">Constancia de ingresos</div><p class="req-p">Recibo de sueldo, monotributo o declaración jurada.</p></div>
       </div>
-
-      <!-- CBU -->
       <div class="req-card">
-        <div class="req-illus">
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Tarjeta bancaria -->
-            <rect x="6" y="13" width="36" height="22" rx="5" fill="rgba(255,200,0,0.05)" stroke="rgba(255,200,0,0.25)" stroke-width="1.5"/>
-            <!-- Banda magnética -->
-            <rect x="6" y="18" width="36" height="5" fill="rgba(255,200,0,0.08)"/>
-            <!-- Chip dorado -->
-            <rect x="11" y="24" width="10" height="7" rx="2" fill="rgba(255,200,0,0.15)" stroke="rgba(255,200,0,0.4)" stroke-width="1"/>
-            <line x1="13" y1="24" x2="13" y2="31" stroke="rgba(255,200,0,0.3)" stroke-width="0.5"/>
-            <line x1="15" y1="24" x2="15" y2="31" stroke="rgba(255,200,0,0.3)" stroke-width="0.5"/>
-            <line x1="17" y1="24" x2="17" y2="31" stroke="rgba(255,200,0,0.3)" stroke-width="0.5"/>
-            <line x1="19" y1="24" x2="19" y2="31" stroke="rgba(255,200,0,0.3)" stroke-width="0.5"/>
-            <line x1="11" y1="27" x2="21" y2="27" stroke="rgba(255,200,0,0.3)" stroke-width="0.5"/>
-            <!-- Círculos de pago -->
-            <circle cx="33" cy="27" r="5" fill="rgba(255,200,0,0.15)" stroke="rgba(255,200,0,0.35)" stroke-width="1"/>
-            <circle cx="38" cy="27" r="5" fill="rgba(255,200,0,0.25)" stroke="rgba(255,200,0,0.5)" stroke-width="1"/>
-            <!-- CBU label -->
-            <text x="24" y="42" text-anchor="middle" font-size="6" fill="rgba(255,200,0,0.5)" font-weight="700" font-family="monospace" letter-spacing="1">CBU / CVU</text>
-          </svg>
-        </div>
-        <div class="req-text">
-          <div class="req-tag">03 — Acreditación</div>
-          <div class="req-h">Cuenta bancaria</div>
-          <p class="req-p">CBU o CVU a tu nombre. Banco, fintech o billetera virtual. Donde quieras recibir el dinero.</p>
-        </div>
+        <div class="req-illus"><svg width="34" height="34" viewBox="0 0 48 48" fill="none"><rect x="6" y="13" width="36" height="22" rx="5" fill="rgba(255,200,0,0.05)" stroke="rgba(255,200,0,0.25)" stroke-width="1.5"/><rect x="6" y="18" width="36" height="5" fill="rgba(255,200,0,0.08)"/><rect x="11" y="24" width="10" height="7" rx="2" fill="rgba(255,200,0,0.15)" stroke="rgba(255,200,0,0.4)" stroke-width="1"/><circle cx="33" cy="27" r="5" fill="rgba(255,200,0,0.15)" stroke="rgba(255,200,0,0.35)" stroke-width="1"/><circle cx="38" cy="27" r="5" fill="rgba(255,200,0,0.25)" stroke="rgba(255,200,0,0.5)" stroke-width="1"/></svg></div>
+        <div><div class="req-tag">03 — Acreditación</div><div class="req-h">Cuenta bancaria</div><p class="req-p">CBU o CVU a tu nombre. Donde quieras recibir el dinero.</p></div>
       </div>
-
-      <!-- Teléfono -->
       <div class="req-card">
-        <div class="req-illus">
-          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Celular -->
-            <rect x="14" y="5" width="20" height="38" rx="5" fill="rgba(200,100,255,0.05)" stroke="rgba(200,100,255,0.25)" stroke-width="1.5"/>
-            <!-- Pantalla -->
-            <rect x="17" y="10" width="14" height="24" rx="2" fill="rgba(200,100,255,0.07)"/>
-            <!-- Notificación WhatsApp estilizada -->
-            <circle cx="24" cy="18" r="6" fill="rgba(200,100,255,0.15)" stroke="rgba(200,100,255,0.4)" stroke-width="1"/>
-            <!-- Bocadillo mensaje -->
-            <path d="M20 15.5 Q20 13 24 13 Q28 13 28 15.5 Q28 18 25 18 L24 20 L23 18 Q20 18 20 15.5Z" fill="rgba(200,100,255,0.5)"/>
-            <!-- Puntos del mensaje -->
-            <circle cx="22.5" cy="16" r="0.8" fill="rgba(255,255,255,0.8)"/>
-            <circle cx="24" cy="16" r="0.8" fill="rgba(255,255,255,0.8)"/>
-            <circle cx="25.5" cy="16" r="0.8" fill="rgba(255,255,255,0.8)"/>
-            <!-- Señal wifi -->
-            <path d="M20 26 Q24 23 28 26" stroke="rgba(200,100,255,0.4)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-            <path d="M21.5 28 Q24 26 26.5 28" stroke="rgba(200,100,255,0.6)" stroke-width="1.2" fill="none" stroke-linecap="round"/>
-            <circle cx="24" cy="30" r="1.2" fill="rgba(200,100,255,0.9)"/>
-            <!-- Botón home -->
-            <circle cx="24" cy="39" r="2" stroke="rgba(200,100,255,0.3)" stroke-width="1" fill="none"/>
-          </svg>
-        </div>
-        <div class="req-text">
-          <div class="req-tag">04 — Contacto</div>
-          <div class="req-h">Teléfono activo</div>
-          <p class="req-p">Número activo con WhatsApp. Por ahí te avisamos la aprobación y coordinamos todo.</p>
-        </div>
+        <div class="req-illus"><svg width="34" height="34" viewBox="0 0 48 48" fill="none"><rect x="14" y="5" width="20" height="38" rx="5" fill="rgba(200,100,255,0.05)" stroke="rgba(200,100,255,0.25)" stroke-width="1.5"/><rect x="17" y="10" width="14" height="24" rx="2" fill="rgba(200,100,255,0.07)"/><circle cx="24" cy="18" r="6" fill="rgba(200,100,255,0.15)" stroke="rgba(200,100,255,0.4)" stroke-width="1"/><path d="M20 15.5 Q20 13 24 13 Q28 13 28 15.5 Q28 18 25 18 L24 20 L23 18 Q20 18 20 15.5Z" fill="rgba(200,100,255,0.5)"/><circle cx="22.5" cy="16" r="0.8" fill="rgba(255,255,255,0.8)"/><circle cx="24" cy="16" r="0.8" fill="rgba(255,255,255,0.8)"/><circle cx="25.5" cy="16" r="0.8" fill="rgba(255,255,255,0.8)"/><circle cx="24" cy="39" r="2" stroke="rgba(200,100,255,0.3)" stroke-width="1" fill="none"/></svg></div>
+        <div><div class="req-tag">04 — Contacto</div><div class="req-h">Teléfono activo</div><p class="req-p">Número con WhatsApp. Por ahí coordinamos todo.</p></div>
       </div>
-
     </div>
   </div>
 </section>
@@ -1038,7 +824,7 @@ footer {
     <div class="form-left reveal">
       <div class="form-left-header">
         <div class="section-eyebrow">Solicitud</div>
-        <h2 class="section-h2">Empezá<br><span>ahora mismo.</span></h2>
+        <h2 class="section-h2">Empezá<br/><span>ahora mismo.</span></h2>
       </div>
       <p class="form-left-desc">Completá el formulario y te contactamos en minutos. Sin costos ocultos, sin letra chica.</p>
       <div class="trust-items">
@@ -1060,16 +846,10 @@ footer {
       <div class="field-group"><label>Email</label><input type="email" placeholder="juan@email.com"/></div>
       <div class="form-row-2">
         <div class="field-group"><label>Monto</label>
-          <select>
-            <option>$50.000</option><option>$100.000</option>
-            <option selected>$200.000</option><option>$300.000</option><option>$500.000</option>
-          </select>
+          <select><option>$50.000</option><option>$100.000</option><option selected>$200.000</option><option>$300.000</option><option>$500.000</option></select>
         </div>
         <div class="field-group"><label>Cuotas</label>
-          <select>
-            <option>6 cuotas</option><option>12 cuotas</option>
-            <option selected>24 cuotas</option><option>36 cuotas</option>
-          </select>
+          <select><option>6 cuotas</option><option>12 cuotas</option><option selected>24 cuotas</option><option>36 cuotas</option></select>
         </div>
       </div>
       <button class="btn-form" onclick="enviarWA()">Enviar solicitud por WhatsApp →</button>
@@ -1085,11 +865,11 @@ footer {
       <h2 class="section-h2">Las dudas de <span>siempre.</span></h2>
     </div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cuánto tarda la aprobación?<span class="faq-icon">+</span></button><div class="faq-a">La pre-aprobación es inmediata. Una vez verificada la documentación, el dinero se acredita en hasta 24 horas hábiles en tu CBU o CVU.</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Qué documentación necesito?<span class="faq-icon">+</span></button><div class="faq-a">Solo DNI vigente, constancia de ingresos (recibo de sueldo, monotributo o declaración jurada) y tu CBU o CVU.</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cómo se calcula la tasa?<span class="faq-icon">+</span></button><div class="faq-a">La tasa es del 15% mensual sobre el capital solicitado. Si pedís $100.000 a 1 mes, pagás $115.000. A 2 meses, $130.000 en total ($65.000 por cuota), y así sucesivamente.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Qué documentación necesito?<span class="faq-icon">+</span></button><div class="faq-a">Solo DNI vigente, constancia de ingresos y CBU o CVU a tu nombre.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cómo se calcula la tasa?<span class="faq-icon">+</span></button><div class="faq-a">La tasa es del 15% mensual sobre el capital. $100.000 a 1 mes = $115.000. A 2 meses = $130.000 en total ($65.000 por cuota).</div></div>
     <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Puedo pedir crédito estando en Veraz?<span class="faq-icon">+</span></button><div class="faq-a">Evaluamos cada caso de forma personalizada. Aunque tengas antecedentes crediticios, podemos encontrar una solución.</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cómo pago las cuotas?<span class="faq-icon">+</span></button><div class="faq-a">Por transferencia bancaria, débito automático, o en puntos de pago habilitados como Rapipago y Pago Fácil.</div></div>
-    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Puedo cancelar antes del término?<span class="faq-icon">+</span></button><div class="faq-a">Sí, en cualquier momento y sin penalidades. Te hacemos una liquidación con el saldo real actualizado al momento de la cancelación.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Cómo pago las cuotas?<span class="faq-icon">+</span></button><div class="faq-a">Por transferencia bancaria, débito automático o en Rapipago / Pago Fácil.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">¿Puedo cancelar antes del término?<span class="faq-icon">+</span></button><div class="faq-a">Sí, sin penalidades. Te hacemos una liquidación con el saldo real actualizado.</div></div>
   </div>
 </section>
 
@@ -1098,122 +878,97 @@ footer {
   <div class="footer-inner">
     <div class="footer-brand">Flash<span>Credit</span></div>
     <div class="footer-copy">© 2025 Flash Credit · Créditos Personales · Argentina</div>
-    <div class="footer-links">
-      <a href="#">Términos</a>
-      <a href="#">Privacidad</a>
-      <a href="#">Contacto</a>
-    </div>
+    <div class="footer-links"><a href="#">Términos</a><a href="#">Privacidad</a><a href="#">Contacto</a></div>
   </div>
 </footer>
 
+<!-- WHATSAPP FLOTANTE -->
+<a class="wa-float" href="https://wa.me/5492216949155?text=Hola%20Flash%20Credit%2C%20quiero%20consultar%20sobre%20un%20cr%C3%A9dito." target="_blank" rel="noopener">
+  <span class="wa-tooltip">¡Consultanos por WhatsApp!</span>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
 <script>
 // Cursor glow
-const glow = document.getElementById('glow');
-document.addEventListener('mousemove', function(e) {
-  glow.style.left = e.clientX + 'px';
-  glow.style.top = e.clientY + 'px';
+var glow = document.getElementById('glow');
+document.addEventListener('mousemove', function(e){
+  glow.style.left = e.clientX+'px'; glow.style.top = e.clientY+'px';
 });
 
-// FAQ toggle
+// ── CARRUSEL HERO ──
+var current = 0;
+var slides  = document.querySelectorAll('.hslide');
+var visuals = document.querySelectorAll('.hvisual');
+var sdots   = document.querySelectorAll('.sdot');
+var autoT;
+
+function goSlide(n) {
+  slides[current].classList.remove('active');
+  visuals[current].classList.remove('active');
+  sdots[current].classList.remove('active');
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  visuals[current].classList.add('active');
+  sdots[current].classList.add('active');
+  clearInterval(autoT);
+  autoT = setInterval(function(){ goSlide(current+1); }, 5500);
+}
+autoT = setInterval(function(){ goSlide(current+1); }, 5500);
+
+// FAQ
 function toggleFaq(btn) {
   var ans = btn.nextElementSibling;
   var icon = btn.querySelector('.faq-icon');
   var isOpen = ans.classList.contains('open');
-  // cerrar todos
   document.querySelectorAll('.faq-a').forEach(function(a){ a.classList.remove('open'); });
   document.querySelectorAll('.faq-icon').forEach(function(i){ i.classList.remove('open'); });
-  if (!isOpen) {
-    ans.classList.add('open');
-    icon.classList.add('open');
-  }
+  if (!isOpen) { ans.classList.add('open'); icon.classList.add('open'); }
 }
 
-// Simulador — tasa 15% mensual lineal sobre capital
-function fmt(n) {
-  return '$' + Math.round(n).toLocaleString('es-AR');
-}
-function calcSim() {
-  var capital = parseInt(document.getElementById('sim-monto').value);
-  var cuotas  = parseInt(document.getElementById('sim-cuotas').value);
-  // Total = capital * (1 + 0.15 * cuotas)
-  var total     = capital * (1 + 0.15 * cuotas);
-  var intereses = total - capital;
-  var cuota     = total / cuotas;
-
-  document.getElementById('sim-monto-val').textContent  = fmt(capital);
-  document.getElementById('sim-cuotas-val').textContent = cuotas + (cuotas === 1 ? ' cuota' : ' cuotas');
-  document.getElementById('res-capital').textContent    = fmt(capital);
-  document.getElementById('res-intereses').textContent  = fmt(intereses);
+// Simulador 15% mensual
+function fmt(n){ return '$'+Math.round(n).toLocaleString('es-AR'); }
+function calcSim(){
+  var cap   = parseInt(document.getElementById('sim-monto').value);
+  var ctas  = parseInt(document.getElementById('sim-cuotas').value);
+  var total = cap*(1+0.15*ctas);
+  var ints  = total-cap;
+  var cuota = total/ctas;
+  document.getElementById('sim-monto-val').textContent  = fmt(cap);
+  document.getElementById('sim-cuotas-val').textContent = ctas+(ctas===1?' cuota':' cuotas');
+  document.getElementById('res-capital').textContent    = fmt(cap);
+  document.getElementById('res-intereses').textContent  = fmt(ints);
   document.getElementById('res-total').textContent      = fmt(total);
   document.getElementById('res-cuota').textContent      = fmt(cuota);
 }
 calcSim();
 
-// Enviar formulario a WhatsApp
-function enviarWA() {
+// WhatsApp
+function enviarWA(){
   var nombre   = document.querySelector('input[placeholder="Juan"]').value.trim();
   var apellido = document.querySelector('input[placeholder="García"]').value.trim();
   var dni      = document.querySelector('input[placeholder="12.345.678"]').value.trim();
-  var telefono = document.querySelector('input[placeholder="11 1234-5678"]').value.trim();
+  var tel      = document.querySelector('input[placeholder="11 1234-5678"]').value.trim();
   var email    = document.querySelector('input[type="email"]').value.trim();
-  var selects  = document.querySelectorAll('.form-right select');
-  var monto    = selects[0] ? selects[0].value : '';
-  var cuotas   = selects[1] ? selects[1].value : '';
-
-  if (!nombre || !dni || !telefono) {
-    alert('Por favor completá al menos nombre, DNI y teléfono.');
-    return;
-  }
-
-  var msg = '¡Hola Flash Credit! Quiero solicitar un crédito personal.%0A%0A'
-    + '👤 *Nombre:* ' + encodeURIComponent(nombre + ' ' + apellido) + '%0A'
-    + '🪪 *DNI:* ' + encodeURIComponent(dni) + '%0A'
-    + '📱 *Teléfono:* ' + encodeURIComponent(telefono) + '%0A'
-    + '📧 *Email:* ' + encodeURIComponent(email) + '%0A'
-    + '💰 *Monto:* ' + encodeURIComponent(monto) + '%0A'
-    + '📅 *Cuotas:* ' + encodeURIComponent(cuotas);
-
-  window.open('https://wa.me/5492216949155?text=' + msg, '_blank');
+  var sels     = document.querySelectorAll('.form-right select');
+  var monto    = sels[0]?sels[0].value:'';
+  var cuotas   = sels[1]?sels[1].value:'';
+  if(!nombre||!dni||!tel){ alert('Por favor completá nombre, DNI y teléfono.'); return; }
+  var msg = '%C2%A1Hola Flash Credit! Quiero solicitar un cr%C3%A9dito.%0A%0A'
+    +'%F0%9F%91%A4 *Nombre:* '+encodeURIComponent(nombre+' '+apellido)+'%0A'
+    +'%F0%9F%AA%AA *DNI:* '+encodeURIComponent(dni)+'%0A'
+    +'%F0%9F%93%B1 *Tel%C3%A9fono:* '+encodeURIComponent(tel)+'%0A'
+    +'%F0%9F%93%A7 *Email:* '+encodeURIComponent(email)+'%0A'
+    +'%F0%9F%92%B0 *Monto:* '+encodeURIComponent(monto)+'%0A'
+    +'%F0%9F%93%85 *Cuotas:* '+encodeURIComponent(cuotas);
+  window.open('https://wa.me/5492216949155?text='+msg,'_blank');
 }
 
 // Scroll reveal
-var reveals = document.querySelectorAll('.reveal');
-var observer = new IntersectionObserver(function(entries) {
-  entries.forEach(function(e) {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  });
-}, { threshold: 0.1 });
-reveals.forEach(function(r) { observer.observe(r); });
-
-// Carrusel hero
-var currentSlide = 0;
-var slides = document.querySelectorAll('.hslide');
-var dots = document.querySelectorAll('.hdot');
-var autoSlide;
-
-function goSlide(n) {
-  slides[currentSlide].classList.remove('active');
-  dots[currentSlide].classList.remove('active');
-  currentSlide = n;
-  slides[currentSlide].classList.add('active');
-  dots[currentSlide].classList.add('active');
-  clearInterval(autoSlide);
-  autoSlide = setInterval(nextSlide, 5000);
-}
-function nextSlide() {
-  goSlide((currentSlide + 1) % slides.length);
-}
-autoSlide = setInterval(nextSlide, 5000);
-
+var revEls = document.querySelectorAll('.reveal');
+var revObs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{ threshold: 0.1 });
+revEls.forEach(function(r){ revObs.observe(r); });
 </script>
-
-<!-- WHATSAPP FLOTANTE -->
-<a class="wa-float" href="https://wa.me/5492216949155?text=Hola%20Flash%20Credit%2C%20quiero%20consultar%20sobre%20un%20cr%C3%A9dito%20personal." target="_blank" rel="noopener">
-  <span class="wa-tooltip">¡Consultanos por WhatsApp!</span>
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-  </svg>
-</a>
-
 </body>
 </html>
