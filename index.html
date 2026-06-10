@@ -136,6 +136,21 @@ nav {
 }
 .btn-ghost:hover { border-color: rgba(0,255,136,0.4); color: var(--verde); }
 
+
+/* ─── HERO CARRUSEL ─── */
+.hero-carousel { position: relative; }
+.hslide { display: none; animation: slideIn 0.5s ease; }
+.hslide.active { display: block; }
+@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+.hslide-dots { display: flex; gap: 8px; margin-top: 2rem; }
+.hdot {
+  width: 28px; height: 4px; border-radius: 2px;
+  background: var(--gris-borde); border: none; cursor: pointer;
+  transition: all 0.3s; padding: 0;
+}
+.hdot.active { background: var(--verde); width: 44px; }
+.hdot:hover { background: rgba(0,255,136,0.4); }
+
 /* ─── HERO VISUAL ─── */
 .hero-visual {
   position: relative; height: 440px;
@@ -376,7 +391,7 @@ input[type=range]::-moz-range-thumb {
   grid-template-columns: repeat(2, 1fr);
   gap: 1.25rem;
 }
-@media(max-width:720px){ .req-grid{grid-template-columns:1fr;} .req-section{padding:3rem 1.5rem;} }
+@media(max-width:720px){ .req-grid{grid-template-columns:1fr;} .req-section{padding:3rem 1.5rem;} .cheques-grid{grid-template-columns:1fr !important;} }
 .req-card {
   background: var(--gris-card);
   border: 1px solid var(--gris-borde);
@@ -561,16 +576,61 @@ footer {
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-text reveal">
-      <div class="hero-tag"><span class="tag-dot"></span>Acreditación en 24hs</div>
-      <h1>
-        <span class="line-outline">Dinero</span>
-        <span class="line-green">cuando</span>
-        <span class="line-white">lo necesitás.</span>
-      </h1>
-      <p class="hero-desc">Sin filas. Sin papelerío. Sin excusas. Créditos personales de hasta $500.000 con aprobación instantánea.</p>
-      <div class="hero-btns">
-        <button class="btn-main" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Quiero mi crédito →</button>
-        <button class="btn-ghost" onclick="document.getElementById('simular').scrollIntoView({behavior:'smooth'})">Simular cuotas</button>
+      <!-- CARRUSEL HERO -->
+      <div class="hero-carousel">
+
+        <!-- Slide 1: Créditos Personales -->
+        <div class="hslide active">
+          <div class="hero-tag"><span class="tag-dot"></span>Acreditación en 24hs</div>
+          <h1>
+            <span class="line-outline">Dinero</span>
+            <span class="line-green">cuando</span>
+            <span class="line-white">lo necesitás.</span>
+          </h1>
+          <p class="hero-desc">Sin filas. Sin papelerío. Sin excusas. Créditos personales de hasta $500.000 con aprobación instantánea.</p>
+          <div class="hero-btns">
+            <button class="btn-main" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Quiero mi crédito →</button>
+            <button class="btn-ghost" onclick="document.getElementById('simular').scrollIntoView({behavior:'smooth'})">Simular cuotas</button>
+          </div>
+        </div>
+
+        <!-- Slide 2: Compra de Cheques -->
+        <div class="hslide">
+          <div class="hero-tag"><span class="tag-dot"></span>Operatoria 100% digital</div>
+          <h1>
+            <span class="line-outline">Compra</span>
+            <span class="line-green">de cheques</span>
+            <span class="line-white">al instante.</span>
+          </h1>
+          <p class="hero-desc">Vendé tus cheques físicos o de pago diferido y obtené liquidez inmediata. Tasas competitivas, sin burocracia.</p>
+          <div class="hero-btns">
+            <button class="btn-main" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Consultar ahora →</button>
+            <button class="btn-ghost" onclick="document.getElementById('cheques').scrollIntoView({behavior:'smooth'})">Saber más</button>
+          </div>
+        </div>
+
+        <!-- Slide 3: eCheq -->
+        <div class="hslide">
+          <div class="hero-tag"><span class="tag-dot"></span>Nuevo — eCheq electrónico</div>
+          <h1>
+            <span class="line-outline">eCheq:</span>
+            <span class="line-green">rápido,</span>
+            <span class="line-white">sin papel.</span>
+          </h1>
+          <p class="hero-desc">Operamos eCheqs del BCRA: endoso, negociación y descuento 100% electrónico. Disponible las 24hs, los 7 días.</p>
+          <div class="hero-btns">
+            <button class="btn-main" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Operar eCheq →</button>
+            <button class="btn-ghost" onclick="document.getElementById('cheques').scrollIntoView({behavior:'smooth'})">Saber más</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Dots del carrusel -->
+      <div class="hslide-dots">
+        <button class="hdot active" onclick="goSlide(0)"></button>
+        <button class="hdot" onclick="goSlide(1)"></button>
+        <button class="hdot" onclick="goSlide(2)"></button>
       </div>
     </div>
     <div class="hero-visual reveal">
@@ -731,6 +791,65 @@ footer {
         </ul>
         <button class="plan-btn" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Solicitar Plus</button>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CHEQUES Y ECHEQ -->
+<section style="padding:5rem 3rem; z-index:1; position:relative; background:var(--gris-oscuro); border-top:1px solid var(--gris-borde); border-bottom:1px solid var(--gris-borde);" id="cheques">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="reveal" style="margin-bottom:3.5rem;">
+      <div class="section-eyebrow">Servicios financieros</div>
+      <h2 class="section-h2">Cheques y <span>eCheq.</span></h2>
+      <p class="section-lead">Convertí tus cheques en liquidez inmediata. Operamos cheques físicos y electrónicos (eCheq) con la mejor tasa del mercado.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;" class="reveal cheques-grid">
+
+      <!-- Compra de cheques físicos -->
+      <div style="background:var(--gris-card); border:1px solid var(--gris-borde); border-radius:18px; padding:2rem; position:relative; overflow:hidden; transition:all 0.3s;">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,255,136,0.03) 0%,transparent 55%);pointer-events:none;"></div>
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:1.5rem;">
+          <div style="width:52px;height:52px;border-radius:12px;background:rgba(0,255,136,0.07);border:1px solid rgba(0,255,136,0.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="3" stroke="#00FF88" stroke-width="1.8"/><line x1="2" y1="9" x2="22" y2="9" stroke="#00FF88" stroke-width="1.8"/><line x1="6" y1="13" x2="10" y2="13" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/><line x1="6" y1="16" x2="14" y2="16" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--verde);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;">Cheques físicos</div>
+            <div style="font-size:19px;font-weight:800;color:var(--blanco);line-height:1.1;">Compra de cheques</div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:#555;line-height:1.7;margin-bottom:1.5rem;">Compramos tus cheques de pago diferido y obtenés el dinero hoy. Sin esperar el vencimiento, sin trámites complicados. Ideal para empresas y comercios que necesitan liquidez inmediata.</p>
+        <ul style="list-style:none;margin-bottom:1.75rem;">
+          <li style="font-size:13px;color:#777;padding:6px 0;border-bottom:1px solid var(--gris-borde);display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Cheques comunes y de pago diferido</li>
+          <li style="font-size:13px;color:#777;padding:6px 0;border-bottom:1px solid var(--gris-borde);display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Acreditación el mismo día</li>
+          <li style="font-size:13px;color:#777;padding:6px 0;border-bottom:1px solid var(--gris-borde);display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Tasas competitivas y transparentes</li>
+          <li style="font-size:13px;color:#777;padding:6px 0;display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Sin costos ocultos</li>
+        </ul>
+        <button class="plan-btn" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Consultar tasa →</button>
+      </div>
+
+      <!-- eCheq -->
+      <div style="background:var(--gris-card); border:1px solid rgba(0,255,136,0.3); border-radius:18px; padding:2rem; position:relative; overflow:hidden; transition:all 0.3s; background:linear-gradient(160deg,rgba(0,255,136,0.04) 0%,var(--gris-card) 45%);">
+        <div style="position:absolute;top:16px;right:16px;background:var(--verde);color:var(--negro);font-size:10px;font-weight:900;padding:4px 12px;border-radius:100px;letter-spacing:1px;">BCRA</div>
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:1.5rem;">
+          <div style="width:52px;height:52px;border-radius:12px;background:rgba(0,255,136,0.1);border:1px solid rgba(0,255,136,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="#00FF88" stroke-width="1.8"/><path d="M8 12h8M8 8h5M8 16h3" stroke="#00FF88" stroke-width="1.5" stroke-linecap="round"/><circle cx="18" cy="6" r="3" fill="var(--negro)" stroke="#00FF88" stroke-width="1.5"/><path d="M17 6l.8.8L19.5 5" stroke="#00FF88" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div style="font-size:10px;color:var(--verde);font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;">100% electrónico</div>
+            <div style="font-size:19px;font-weight:800;color:var(--blanco);line-height:1.1;">eCheq</div>
+          </div>
+        </div>
+        <p style="font-size:14px;color:#555;line-height:1.7;margin-bottom:1.5rem;">El eCheq es el cheque electrónico regulado por el BCRA. Se crea, endosa, avala y cobra por medios digitales desde el homebanking o celular. Sin papel, sin riesgos de extravío, disponible 24/7.</p>
+        <ul style="list-style:none;margin-bottom:1.75rem;">
+          <li style="font-size:13px;color:#777;padding:6px 0;border-bottom:1px solid var(--gris-borde);display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Endoso y negociación electrónica sin límites</li>
+          <li style="font-size:13px;color:#777;padding:6px 0;border-bottom:1px solid var(--gris-borde);display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Operamos los 7 días, las 24 horas</li>
+          <li style="font-size:13px;color:#777;padding:6px 0;border-bottom:1px solid var(--gris-borde);display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Mayor seguridad que el cheque en papel</li>
+          <li style="font-size:13px;color:#777;padding:6px 0;display:flex;align-items:center;gap:8px;"><span style="color:var(--verde);font-weight:900;">—</span>Trazabilidad completa regulada por BCRA</li>
+        </ul>
+        <button class="plan-btn" style="background:var(--verde);color:var(--negro);border-color:var(--verde);font-weight:800;" onclick="document.getElementById('solicitar').scrollIntoView({behavior:'smooth'})">Operar eCheq →</button>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1065,6 +1184,27 @@ var observer = new IntersectionObserver(function(entries) {
   });
 }, { threshold: 0.1 });
 reveals.forEach(function(r) { observer.observe(r); });
+
+// Carrusel hero
+var currentSlide = 0;
+var slides = document.querySelectorAll('.hslide');
+var dots = document.querySelectorAll('.hdot');
+var autoSlide;
+
+function goSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+  clearInterval(autoSlide);
+  autoSlide = setInterval(nextSlide, 5000);
+}
+function nextSlide() {
+  goSlide((currentSlide + 1) % slides.length);
+}
+autoSlide = setInterval(nextSlide, 5000);
+
 </script>
 
 <!-- WHATSAPP FLOTANTE -->
